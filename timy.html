@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="sk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FootballWorld | Najlepšie futbalové tímy</title>
+    <meta name="description" content="Prehľad najlepších futbalových klubov sveta, ich štadiónov, znakov a trofejí.">
+
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+<header>
+    <div class="logo">⚽ FootballWorld</div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Domov</a></li>
+            <li><a href="sutaze.html">Ligy</a></li>
+            <li><a href="timy.html" class="active">Tímy</a></li>
+            <li><a href="hraci.html">Hráči</a></li>
+            <li><a href="stadiony.html">Štadióny</a></li>
+            <li><a href="galeria.html">Galéria</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="section">
+
+    <h1 class="page-title">Najlepšie futbalové tímy sveta</h1>
+    <p class="page-subtitle">Prehľad ikonických európskych klubov, ich štadiónov, klubových znakov, najväčších úspechov a herného štýlu.</p>
+
+    <div class="team-filters">
+        <button class="filter-btn active" onclick="filterTeams('all', this)">Všetky (12)</button>
+        <button class="filter-btn" onclick="filterTeams('Španielsko', this)">🇪🇸 La Liga</button>
+        <button class="filter-btn" onclick="filterTeams('Anglicko', this)">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</button>
+        <button class="filter-btn" onclick="filterTeams('Taliansko', this)">🇮🇹 Serie A</button>
+        <button class="filter-btn" onclick="filterTeams('Nemecko', this)">🇩🇪 Bundesliga</button>
+        <button class="filter-btn" onclick="filterTeams('Francúzsko', this)">🇫🇷 Ligue 1</button>
+    </div>
+
+    <div class="cards" id="teamsGrid">
+
+        <!-- 1. REAL MADRID -->
+        <div class="team-card" data-country="Španielsko">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Estadio_Santiago_Bernab%C3%A9u_Madrid.jpg/1000px-Estadio_Santiago_Bernab%C3%A9u_Madrid.jpg" alt="Real Madrid - Santiago Bernabéu" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1000&q=80'">
+            <div class="team-info">
+                <div class="club-crest"><img src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" alt="Real Madrid znak"></div>
+                <h3>Real Madrid</h3>
+                <p class="country">🇪🇸 Španielsko · Zal. 1902</p>
+                <p class="team-desc">Najúspešnejší klub v histórii európskeho futbalu, známy víťaznou mentalitou, hviezdnym kádrom a dominantnými večermi v Lige majstrov.</p>
+                <div class="team-stats">
+                    <span>🏟 Santiago Bernabéu (81 044)</span>
+                    <span>🏆 15x Liga majstrov · 36x La Liga</span>
+                </div>
+                <a href="#detail" class="team-btn" onclick="openTeamModal('Real Madrid', '🇪🇸 Madrid, Španielsko', '1902', 'Santiago Bernabéu (81 044 divákov)', '15x Liga majstrov, 36x La Liga, 20x Copa del Rey', 'Kylian Mbappé, Vinícius Júnior, Jude Bellingham, Federico Valverde', 'Rýchle protiútoky, individuálna extratrieda a nezlomná mentalita v záveroch zápasov.', 'https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg'); return false;">Viac informácií</a>
+            </div>
+        </div>
+
+        <!-- 2. MANCHESTER CITY -->
+        <div class="team-card" data-country="Anglicko">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Etihad_Stadium.jpg/1000px-Etihad_Stadium.jpg" alt="Manchester City - Etihad Stadium" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1000&q=80'">
+            <div class="team-info">
+                <div class="club-crest"><img src="https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg" alt="Manchester City znak"></div>
+                <h3>Manchester City</h3>
+                <p class="country">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Anglicko · Zal. 1880</p>
+                <p class="team-desc">Moderný anglický gigant postavený na vysokom držaní lopty, prepracovanej taktike a hlbokom kádri, ktorý opakovane ovládol Premier League.</p>
+                <div class="team-stats">
+                    <span>🏟 Etihad Stadium (53 400)</span>
+                    <span>🏆 1x Liga majstrov · 10x Majster Anglicka</span>
+                </div>
+                <a href="#detail" class="team-btn" onclick="openTeamModal('Manchester City', '🏴󠁧󠁢󠁥󠁮󠁧󠁿 Manchester, Anglicko', '1880', 'Etihad Stadium (53 400 divákov)', '1x Liga majstrov, 10x Premier League / First Division, 7x FA Cup', 'Erling Haaland, Rodri, Phil Foden, Kevin De Bruyne', 'Pozičná hra, totálna kontrola stredu poľa a vysoký okamžitý repressing po strate lopty.', 'https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg'); return false;">Viac informácií</a>
+            </div>
+        </div>
+
+        <!-- 3. BAYERN MNÍCHOV -->
+        <div class="team-card" data-country="Nemecko">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Allianz_Arena_in_Munich_2015.jpg/1000px-Allianz_Arena_in_Munich_2015.jpg" alt="Bayern Mníchov - Allianz Arena" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1552667466-07770ae110d0?auto=format&fit=crop&w=1000&q=80'">
+            <div class="team-info">
+                <div class="club-crest"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg" alt="Bayern Mníchov znak"></div>
+                <h3>Bayern Mníchov</h3>
+                <p class="country">🇩🇪 Nemecko · Zal. 1900</p>
+                <p class="team-desc">Rekordný nemecký šampión spájajúci disciplínu, dynamický pressing a silnú klubovú identitu s pravidelnou účasťou v samom vrchole Európy.</p>
+                <div class="team-stats">
+                    <span>🏟 Allianz Arena (75 024)</span>
+                    <span>🏆 6x Liga majstrov · 33x Bundesliga</span>
+                </div>
+                <a href="#detail" class="team-btn" onclick="openTeamModal('Bayern Mníchov', '🇩🇪 Mníchov, Nemecko', '1900', 'Allianz Arena (75 024 divákov)', '6x Liga majstrov, 33x Bundesliga, 20x DFB-Pokal', 'Harry Kane, Jamal Musiala, Joshua Kimmich, Manuel Neuer', 'Vysoké tempo, priamočiare krídelné akcie a neúprosný tlak na obranu súpera.', 'https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg'); return false;">Viac informácií</a>
+            </div>
+        </div>
+
+        <!-- 4. BARCELONA -->
+        <div class="team-card" data-country="Španielsko">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Camp_Nou_aerial_%28cropped%29.jpg/1000px-Camp_Nou_aerial_%28cropped%29.jpg" alt="Barcelona - Camp Nou" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1000&q=80'">
+            <div class="team-info">
+                <div class="club-crest"><img src="https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg" alt="FC Barcelona znak"></div>
+                <h3>Barcelona</h3>
+                <p class="country">🇪🇸 Španielsko · Zal. 1899</p>
+                <p class="team-desc">Katalánsky veľkoklub preslávený ofenzívnym futbalom, prácou s vlastnými odchovancami z akadémie La Masia a bohatou zbierkou trofejí.</p>
+                <div class="team-stats">
+                    <span>🏟 Spotify Camp Nou (99 354)</span>
+                    <span>🏆 5x Liga majstrov · 27x La Liga</span>
+                </div>
+                <a href="#detail" class="team-btn" onclick="openTeamModal('FC Barcelona', '🇪🇸 Barcelona, Španielsko', '1899', 'Spotify Camp Nou (99 354 divákov)', '5x Liga majstrov, 27x La Liga, 31x Copa del Rey', 'Lamine Yamal, Pedri, Robert Lewandowski, Gavi', 'Technický kombinačný futbal na krátke prihrávky, kreativita a výchova mladých talentov.', 'https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg'); return false;">Viac informácií</a>
+            </div>
+        </div>
+
+        <!-- 5. LIVERPOOL -->
+        <div class="team-card" data-country="Anglicko">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Panorama_of_Anfield_with_new_main_stand_%2829676137824%29.jpg/1000px-Panorama_of_Anfield_with_new_main_stand_%2829676137824%29.jpg" alt="Liverpool - Anfield" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1000&q=80'">
+            <div class="team-info">
+                <div class="club-crest"><img src="https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg" alt="Liverpool znak"></div>
+                <h3>Liverpool</h3>
+                <p class="country">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Anglicko · Zal. 1892</p>
+                <p class="team-desc">Tradičný anglický klub s nezameniteľnou atmosférou na Anfield Road, rýchlymi prechodmi do útoku a dlhou históriou triumfov v Anglicku aj v Európe.</p>
+                <div class="team-stats">
+                    <span>🏟 Anfield (61 276)</span>
+                    <span>🏆 6x Liga majstrov · 19x Majster Anglicka</span>
+                </div>
+                <a href="#detail" class="team-btn" onclick="openTeamModal('Liverpool FC', '🏴󠁧󠁢󠁥󠁮󠁧󠁿 Liverpool, Anglicko', '1892', 'Anfield (61 276 divákov)', '6x Liga majstrov, 19x Majster Anglicka, 8x FA Cup', 'Mohamed Salah, Virgil van Dijk, Trent Alexander-Arnold, Alexis Mac Allister', 'Intenzívny pressing, bleskové protiútoky po zisku lopty a obrovská energia domáceho publika.', 'https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg'); return false;">Viac informácií</a>
+            </div>
+        </div>
+
+        <!-- 6. INTER MILÁNO -->
+        <div class="team-card" data-country="Taliansko">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Stadio_Giuseppe_Meazza_%28San_Siro%29_-_Milano.jpg/1000px-Stadio_Giuseppe_Meazza_%28San_Siro%29_-_Milano.jpg" alt="Inter Miláno - San Siro" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?auto=format&fit=crop&w=1000&q=80'">
+            <div class="team-info">
+                <div class="club-crest"><img src="https://upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg" alt="Inter Miláno znak"></div>
+                <h3>Inter Miláno</h3>
+                <p class="country">🇮🇹 Taliansko · Zal. 1908</p>
+                <p class="team-desc">Jeden z najvýraznejších talianskych klubov, ktorý kombinuje pevnú defenzívu, organizovanú hru v systéme 3-5-2 a úspechy v Serie A aj v Európe.</p>
+                <div class="team-stats">
+                    <span>🏟 San Siro (75 817)</span>
+                    <span>🏆 3x Liga majstrov · 20x Serie A</span>
+                </div>
+                <a href="#detail" class="team-btn" onclick="openTeamModal('Inter Miláno', '🇮🇹 Miláno, Taliansko', '1908', 'Stadio Giuseppe Meazza / San Siro (75 817 divákov)', '3x Liga majstrov, 20x Serie A, 9x Coppa Italia', 'Lautaro Martínez, Nicolò Barella, Marcus Thuram, Alessandro Bastoni', 'Taktická vyspelosť, prepracovaný prechod cez krajných obrancov a pevná defenzívna štruktúra.', 'https://upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg'); return false;">Viac informácií</a>
+            </div>
+        </div>
+
+        <!-- 7. PARIS SAINT-GERMAIN -->
+        <div class="team-card" data-country="Francúzsko">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Parc_des_Princes_-_Paris.jpg/1000px-Parc_des_Princes_-_Paris.jpg" alt="Paris Saint-Germain - Parc des Princes" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518605368461-1ee7e33f2044?auto=format&fit=crop&w=1000&q=80'">
+            <div class="team-info">
+                <div class="club-crest"><img src="https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg" alt="PSG znak"></div>
+                <h3>Paris Saint-Germain</h3>
+                <p class="country">🇫🇷 Francúzsko · Zal. 1970</p>
+                <p class="team-desc">Dominantná sila francúzskeho futbalu z Paríža, známa ofenzívnou kvalitou, rýchlymi krídlami a silnou prítomnosťou v Ligue 1 aj v Lige majstrov.</p>
+                <div class="team-stats">
+                    <span>🏟 Parc des Princes (47 929)</span>
+                    <span>🏆 1x Liga majstrov · 12x Ligue 1</span>
+                </div>
+                <a href="#detail" class="team-btn" onclick="openTeamModal('Paris Saint-Germain', '🇫🇷 Paríž, Francúzsko', '1970', 'Parc des Princes (47 929 divákov)', '1x Liga majstrov, 12x Ligue 1, 15x Coupe de France', 'Ousmane Dembélé, Achraf Hakimi, Vitinha, Gianluigi Donnarumma', 'Dynamický útočný futbal s dôrazom na rýchlosť krídelníkov a technickú prevahu.', 'https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg'); return false;">Viac informácií</a>
+            </div>
+        </div>
+
+        <!-- 8. ARSENAL -->
+        <div class="team-card" data-country="Anglicko">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Emirates_Stadium_Arsenal.jpg/1000px-Emirates_Stadium_Arsenal.jpg" alt="Arsenal - Emirates Stadium" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1556056504-5c7696c4c28d?auto=format&fit=crop&w=1000&q=80'">
+            <div class="team-info">
+                <div class="club-crest"><img src="https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg" alt="Arsenal znak"></div>
+                <h3>Arsenal</h3>
+                <p class="country">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Anglicko · Zal. 1886</p>
+                <p class="team-desc">Londýnsky klub s bohatou tradíciou, kombinačným herným prejavom a mladým kádrom, ktorý patrí medzi stabilnú špičku anglického futbalu.</p>
+                <div class="team-stats">
+                    <span>🏟 Emirates Stadium (60 704)</span>
+                    <span>🏆 13x Majster Anglicka · 14x FA Cup</span>
+                </div>
+                <a href="#detail" class="team-btn" onclick="openTeamModal('Arsenal FC', '🏴󠁧󠁢󠁥󠁮󠁧󠁿 Londýn, Anglicko', '1886', 'Emirates Stadium (60 704 divákov)', '13x Majster Anglicka (vrátane neporazenej sezóny Invincibles), 14x FA Cup', 'Bukayo Saka, Martin Ødegaard, Declan Rice, William Saliba', 'Moderná kontrola priestoru, vysoký pressing, silné štandardné situácie a pevná stopérska dvojica.', 'https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg'); return false;">Viac informácií</a>
+            </div>
+        </div>
+
+        <!-- 9. JUVENTUS -->
+        <div class="team-card" data-country="Taliansko">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Juventus_Stadium_2013.jpg/1000px-Juventus_Stadium_2013.jpg" alt="Juventus - Allianz Stadium" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1000&q=80'">
+            <div class="team-info">
+                <div class="club-crest"><img src="https://upload.wikimedia.org/wikipedia/commons/b/bc/Juventus_FC_2017_icon_%28black%29.svg" alt="Juventus znak"></div>
+                <h3>Juventus</h3>
+                <p class="country">🇮🇹 Taliansko · Zal. 1897</p>
+                <p class="team-desc">Najtitulovanejší klub talianskej histórie prezývaný „Stará dáma“, preslávený železnou disciplínou, taktickou precíznosťou a legendárnymi obrancami.</p>
+                <div class="team-stats">
+                    <span>🏟 Allianz Stadium (41 507)</span>
+                    <span>🏆 2x Liga majstrov · 36x Serie A</span>
+                </div>
+                <a href="#detail" class="team-btn" onclick="openTeamModal('Juventus FC', '🇮🇹 Turín, Taliansko', '1897', 'Allianz Stadium (41 507 divákov)', '2x Liga majstrov, 36x Serie A, 15x Coppa Italia', 'Dušan Vlahović, Kenan Yıldız, Bremer, Teun Koopmeiners', 'Kompaktná obrana, pragmatizmus a efektívne využívanie šancí v kľúčových momentoch.', 'https://upload.wikimedia.org/wikipedia/commons/b/bc/Juventus_FC_2017_icon_%28black%29.svg'); return false;">Viac informácií</a>
+            </div>
+        </div>
+
+        <!-- 10. BORUSSIA DORTMUND -->
+        <div class="team-card" data-country="Nemecko">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Signal_Iduna_Park_2014.jpg/1000px-Signal_Iduna_Park_2014.jpg" alt="Borussia Dortmund - Signal Iduna Park" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=1000&q=80'">
+            <div class="team-info">
+                <div class="club-crest"><img src="https://upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg" alt="Borussia Dortmund znak"></div>
+                <h3>Borussia Dortmund</h3>
+                <p class="country">🇩🇪 Nemecko · Zal. 1909</p>
+                <p class="team-desc">Nemecký klub so slávnou tribúnou „Žltá stena“, ktorý je celosvetovo uznávaný ako najlepšia liaheň svetových futbalových supertalentov.</p>
+                <div class="team-stats">
+                    <span>🏟 Signal Iduna Park (81 365)</span>
+                    <span>🏆 1x Liga majstrov · 8x Majster Nemecka</span>
+                </div>
+                <a href="#detail" class="team-btn" onclick="openTeamModal('Borussia Dortmund', '🇩🇪 Dortmund, Nemecko', '1909', 'Signal Iduna Park (81 365 divákov)', '1x Liga majstrov, 8x Majster Nemecka, 5x DFB-Pokal', 'Julian Brandt, Serhou Guirassy, Karim Adeyemi, Gregor Kobel', 'Elektrizujúci ofenzívny futbal, rýchle krídla a neuveriteľná podpora 25-tisícovej južnej tribúny.', 'https://upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg'); return false;">Viac informácií</a>
+            </div>
+        </div>
+
+        <!-- 11. AC MILÁNO -->
+        <div class="team-card" data-country="Taliansko">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/San_Siro_2018.jpg/1000px-San_Siro_2018.jpg" alt="AC Miláno - San Siro" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1510051640316-cee39563ddab?auto=format&fit=crop&w=1000&q=80'">
+            <div class="team-info">
+                <div class="club-crest"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg" alt="AC Miláno znak"></div>
+                <h3>AC Miláno</h3>
+                <p class="country">🇮🇹 Taliansko · Zal. 1899</p>
+                <p class="team-desc">Druhý najúspešnejší klub v histórii Ligy majstrov, ikonický červeno-čierny gigant „Rossoneri“, ktorým prešli najväčšie legendy futbalovej histórie.</p>
+                <div class="team-stats">
+                    <span>🏟 San Siro (75 817)</span>
+                    <span>🏆 7x Liga majstrov · 19x Serie A</span>
+                </div>
+                <a href="#detail" class="team-btn" onclick="openTeamModal('AC Miláno', '🇮🇹 Miláno, Taliansko', '1899', 'San Siro (75 817 divákov)', '7x Liga majstrov, 19x Serie A, 5x Superpohár UEFA', 'Rafael Leão, Theo Hernández, Christian Pulisic, Mike Maignan', 'Rýchle vertikálne výpady po ľavej strane, elegancia a bohatá európska DNA.', 'https://upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg'); return false;">Viac informácií</a>
+            </div>
+        </div>
+
+        <!-- 12. CHELSEA -->
+        <div class="team-card" data-country="Anglicko">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Stamford_Bridge_Clear_Skies.JPG/1000px-Stamford_Bridge_Clear_Skies.JPG" alt="Chelsea - Stamford Bridge" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1565035010268-a3816f98589a?auto=format&fit=crop&w=1000&q=80'">
+            <div class="team-info">
+                <div class="club-crest"><img src="https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg" alt="Chelsea znak"></div>
+                <h3>Chelsea</h3>
+                <p class="country">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Anglicko · Zal. 1905</p>
+                <p class="team-desc">Londýnsky klub zo Stamford Bridge, ktorý v 21. storočí získal všetky veľké európske trofeje a vsádza na dynamický mladý káder.</p>
+                <div class="team-stats">
+                    <span>🏟 Stamford Bridge (40 341)</span>
+                    <span>🏆 2x Liga majstrov · 6x Majster Anglicka</span>
+                </div>
+                <a href="#detail" class="team-btn" onclick="openTeamModal('Chelsea FC', '🏴󠁧󠁢󠁥󠁮󠁧󠁿 Londýn, Anglicko', '1905', 'Stamford Bridge (40 341 divákov)', '2x Liga majstrov, 2x Európska liga, 6x Majster Anglicka', 'Cole Palmer, Enzo Fernández, Moisés Caicedo, Reece James', 'Dynamický prechod do útoku, silná záloha a kreativita v pokutovom území.', 'https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg'); return false;">Viac informácií</a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<div id="teamModal" class="team-modal" onclick="if(event.target===this) closeTeamModal()">
+    <div class="team-modal-box">
+        <button class="modal-close" onclick="closeTeamModal()">✕</button>
+        <div class="team-modal-header">
+            <img id="mCrest" src="" alt="Logo klubu" class="team-modal-crest">
+            <div>
+                <h2 id="mTitle" class="team-modal-title"></h2>
+                <p id="mCountry" class="team-modal-country"></p>
+            </div>
+        </div>
+        <div class="modal-grid">
+            <p><strong>📅 Založenie:</strong> <span id="mFounded"></span></p>
+            <p><strong>🏟 Domovský štadión:</strong> <span id="mStadium"></span></p>
+            <p><strong>🏆 Hlavné trofeje:</strong> <span id="mTrophies"></span></p>
+            <p><strong>⭐ Kľúčoví hráči:</strong> <span id="mPlayers"></span></p>
+            <p><strong>⚡ Herný štýl:</strong> <span id="mStyle"></span></p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h3>FootballWorld</h3>
+            <p>Najväčšia futbalová databáza.</p>
+        </div>
+        <div>
+            <h3>Obsah</h3>
+            <p><a href="sutaze.html">Ligy</a></p>
+            <p><a href="timy.html">Tímy</a></p>
+            <p><a href="hraci.html">Hráči</a></p>
+            <p><a href="stadiony.html">Štadióny</a></p>
+        </div>
+        <div>
+            <h3>Kontakt</h3>
+            <p>info@footballworld.sk</p>
+            <p>+421 900 000 000</p>
+        </div>
+    </div>
+
+    <p class="copyright">© 2026 FootballWorld - Futbalové informácie na jednom mieste</p>
+</footer>
+
+<script>
+    function filterTeams(country, btn){
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        document.querySelectorAll('#teamsGrid .team-card').forEach(card => {
+            card.style.display = (country === 'all' || card.dataset.country === country) ? 'block' : 'none';
+        });
+    }
+
+    function openTeamModal(name, country, founded, stadium, trophies, players, style, crest){
+        document.getElementById('mTitle').textContent = name;
+        document.getElementById('mCountry').textContent = country;
+        document.getElementById('mFounded').textContent = founded;
+        document.getElementById('mStadium').textContent = stadium;
+        document.getElementById('mTrophies').textContent = trophies;
+        document.getElementById('mPlayers').textContent = players;
+        document.getElementById('mStyle').textContent = style;
+        document.getElementById('mCrest').src = crest;
+        document.getElementById('teamModal').classList.add('open');
+    }
+
+    function closeTeamModal(){
+        document.getElementById('teamModal').classList.remove('open');
+    }
+</script>
+
+</body>
+</html>

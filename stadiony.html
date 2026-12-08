@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="sk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Štadióny | FootballWorld</title>
+    <meta name="description" content="Najznámejšie futbalové štadióny sveta, ich popis, fotky, kapacita a domáce kluby.">
+
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+<header>
+    <div class="logo">⚽ FootballWorld</div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Domov</a></li>
+            <li><a href="sutaze.html">Ligy</a></li>
+            <li><a href="timy.html">Tímy</a></li>
+            <li><a href="hraci.html">Hráči</a></li>
+            <li><a href="stadiony.html" class="active">Štadióny</a></li>
+            <li><a href="galeria.html">Galéria</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero-small">
+    <div class="hero-content">
+        <span class="badge">ARCHITEKTÚRA &amp; ATMOSFÉRA</span>
+        <h1>Futbalové Štadióny</h1>
+        <p>Objav najznámejšie futbalové štadióny sveta, ich popis, fotky, kapacitu a domáce kluby.</p>
+    </div>
+</section>
+
+<!-- ŠTADIÓNY S POPISOM A FOTKOU -->
+<section class="section">
+    <h2>Slávne futbalové štadióny</h2>
+
+    <div class="team-filters" id="stadiumFilters">
+        <button class="filter-btn active" data-country="all" onclick="filterStadiums('all', this)">Všetky (8)</button>
+        <button class="filter-btn" data-country="es" onclick="filterStadiums('es', this)">🇪🇸 Španielsko</button>
+        <button class="filter-btn" data-country="gb" onclick="filterStadiums('gb', this)">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Anglicko</button>
+        <button class="filter-btn" data-country="de" onclick="filterStadiums('de', this)">🇩🇪 Nemecko</button>
+        <button class="filter-btn" data-country="fr" onclick="filterStadiums('fr', this)">🇫🇷 Francúzsko</button>
+        <button class="filter-btn" data-country="it" onclick="filterStadiums('it', this)">🇮🇹 Taliansko</button>
+    </div>
+
+    <div class="cards" id="stadiumsGrid">
+
+        <!-- 0. SANTIAGO BERNABÉU -->
+        <div class="card media-card" data-country="es">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Estadio_Santiago_Bernab%C3%A9u_01.jpg/900px-Estadio_Santiago_Bernab%C3%A9u_01.jpg" alt="Santiago Bernabéu" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=80'">
+            <div class="card-content">
+                <h3>🏟️ Santiago Bernabéu</h3>
+                <p><strong>Mesto:</strong> Madrid · 🇪🇸 Španielsko</p>
+                <p><strong>Kapacita:</strong> ~81 000 · <strong>Otvorený:</strong> 1947</p>
+                <p><strong>Klub:</strong> Real Madrid</p>
+                <p class="stadium-desc"><strong>Popis:</strong> Ikonický stánok v srdci Madridu po rozsiahlej modernej prestavbe so zaťahovacou strechou, 360° videopásom a multifunkčným využitím.</p>
+                <button type="button" class="team-btn" onclick="openStadiumModal(0)">Detail štadióna</button>
+            </div>
+        </div>
+
+        <!-- 1. CAMP NOU -->
+        <div class="card media-card" data-country="es">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Camp_Nou_aerial_%28cropped%29.jpg/900px-Camp_Nou_aerial_%28cropped%29.jpg" alt="Camp Nou" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=900&q=80'">
+            <div class="card-content">
+                <h3>🏟️ Camp Nou</h3>
+                <p><strong>Mesto:</strong> Barcelona · 🇪🇸 Španielsko</p>
+                <p><strong>Kapacita:</strong> ~99 000 · <strong>Otvorený:</strong> 1957</p>
+                <p><strong>Klub:</strong> FC Barcelona</p>
+                <p class="stadium-desc"><strong>Popis:</strong> Legendárny katalánsky štadión a historicky najväčší futbalový stánok v Európe, ktorý prechádza modernizáciou v rámci projektu Espai Barça.</p>
+                <button type="button" class="team-btn" onclick="openStadiumModal(1)">Detail štadióna</button>
+            </div>
+        </div>
+
+        <!-- 2. WEMBLEY STADIUM -->
+        <div class="card media-card" data-country="gb">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Wembley_Stadium_interior.jpg/900px-Wembley_Stadium_interior.jpg" alt="Wembley Stadium" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80'">
+            <div class="card-content">
+                <h3>🏟️ Wembley Stadium</h3>
+                <p><strong>Mesto:</strong> Londýn · 🏴󠁧󠁢󠁥󠁮󠁧󠁿 Anglicko</p>
+                <p><strong>Kapacita:</strong> 90 000 · <strong>Otvorený:</strong> 2007</p>
+                <p><strong>Domov:</strong> Anglická reprezentácia</p>
+                <p class="stadium-desc"><strong>Popis:</strong> Symbol anglického futbalu rozpoznateľný podľa 133 metrov vysokého oblúka. Hostí zápasy národného tímu, finále FA Cupu aj európske finále.</p>
+                <button type="button" class="team-btn" onclick="openStadiumModal(2)">Detail štadióna</button>
+            </div>
+        </div>
+
+        <!-- 3. ALLIANZ ARENA -->
+        <div class="card media-card" data-country="de">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Allianz_Arena_in_M%C3%BCnchen_%282014%29.jpg/900px-Allianz_Arena_in_M%C3%BCnchen_%282014%29.jpg" alt="Allianz Arena" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518605368461-1ee7e33f2044?auto=format&fit=crop&w=900&q=80'">
+            <div class="card-content">
+                <h3>🏟️ Allianz Arena</h3>
+                <p><strong>Mesto:</strong> Mníchov · 🇩🇪 Nemecko</p>
+                <p><strong>Kapacita:</strong> 75 000 · <strong>Otvorený:</strong> 2005</p>
+                <p><strong>Klub:</strong> Bayern Mníchov</p>
+                <p class="stadium-desc"><strong>Popis:</strong> Futuristická stavba s nafukovacími ETFE panelmi na fasáde, ktorá dokáže meniť farebné podsvietenie a patrí medzi najmodernejšie štadióny Nemecka.</p>
+                <button type="button" class="team-btn" onclick="openStadiumModal(3)">Detail štadióna</button>
+            </div>
+        </div>
+
+        <!-- 4. ANFIELD -->
+        <div class="card media-card" data-country="gb">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Anfield_stadium_panorama.jpg/900px-Anfield_stadium_panorama.jpg" alt="Anfield" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=900&q=80'">
+            <div class="card-content">
+                <h3>🏟️ Anfield</h3>
+                <p><strong>Mesto:</strong> Liverpool · 🏴󠁧󠁢󠁥󠁮󠁧󠁿 Anglicko</p>
+                <p><strong>Kapacita:</strong> ~61 276 · <strong>Otvorený:</strong> 1884</p>
+                <p><strong>Klub:</strong> Liverpool FC</p>
+                <p class="stadium-desc"><strong>Popis:</strong> Historický anglický štadión preslávený tribunou The Kop a hymnou You'll Never Walk Alone, ktorá vytvára silnú atmosféru pri európskych večeroch.</p>
+                <button type="button" class="team-btn" onclick="openStadiumModal(4)">Detail štadióna</button>
+            </div>
+        </div>
+
+        <!-- 5. PARC DES PRINCES -->
+        <div class="card media-card" data-country="fr">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Parc_des_Princes_-_Paris.jpg/900px-Parc_des_Princes_-_Paris.jpg" alt="Parc des Princes" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=900&q=80'">
+            <div class="card-content">
+                <h3>🏟️ Parc des Princes</h3>
+                <p><strong>Mesto:</strong> Paríž · 🇫🇷 Francúzsko</p>
+                <p><strong>Kapacita:</strong> ~47 929 · <strong>Otvorený:</strong> 1972 (súčasná podoba)</p>
+                <p><strong>Klub:</strong> Paris Saint-Germain</p>
+                <p class="stadium-desc"><strong>Popis:</strong> Charakteristický parížsky štadión s výrazným betónovým skeletom tribún, ktorý hostil finále veľkých turnajov aj kľúčové zápasy Ligue 1 a Ligy majstrov.</p>
+                <button type="button" class="team-btn" onclick="openStadiumModal(5)">Detail štadióna</button>
+            </div>
+        </div>
+
+        <!-- 6. ETIHAD STADIUM -->
+        <div class="card media-card" data-country="gb">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Etihad_Stadium_Manchester.jpg/900px-Etihad_Stadium_Manchester.jpg" alt="Etihad Stadium" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=900&q=80'">
+            <div class="card-content">
+                <h3>🏟️ Etihad Stadium</h3>
+                <p><strong>Mesto:</strong> Manchester · 🏴󠁧󠁢󠁥󠁮󠁧󠁿 Anglicko</p>
+                <p><strong>Kapacita:</strong> ~53 400 · <strong>Otvorený:</strong> 2002</p>
+                <p><strong>Klub:</strong> Manchester City</p>
+                <p class="stadium-desc"><strong>Popis:</strong> Moderný manchesterský štadión pôvodne postavený pre Hry Commonwealthu 2002 a od roku 2003 domovský stánok Manchesteru City.</p>
+                <button type="button" class="team-btn" onclick="openStadiumModal(6)">Detail štadióna</button>
+            </div>
+        </div>
+
+        <!-- 7. SAN SIRO (GIUSEPPE MEAZZA) -->
+        <div class="card media-card" data-country="it">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/San_Siro_stadium_Milan.jpg/900px-San_Siro_stadium_Milan.jpg" alt="San Siro" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=80'">
+            <div class="card-content">
+                <h3>🏟️ San Siro (Giuseppe Meazza)</h3>
+                <p><strong>Mesto:</strong> Miláno · 🇮🇹 Taliansko</p>
+                <p><strong>Kapacita:</strong> ~75 817 · <strong>Otvorený:</strong> 1926</p>
+                <p><strong>Kluby:</strong> AC Miláno &amp; Inter Miláno</p>
+                <p class="stadium-desc"><strong>Popis:</strong> Jeden z najznámejších futbalových štadiónov na svete so špirálovitými vežami, kde hrajú svoje domáce zápasy dva slávne milánske veľkokluby.</p>
+                <button type="button" class="team-btn" onclick="openStadiumModal(7)">Detail štadióna</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- TABUĽKA NAJVÄČŠÍCH ŠTADIÓNOV -->
+<section class="section">
+    <h2>Porovnanie kapacít</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Štadión</th>
+            <th>Mesto / Krajina</th>
+            <th>Kapacita</th>
+            <th>Klub / Domov</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr><td>Camp Nou</td><td>Barcelona · Španielsko</td><td><strong>~99 000</strong></td><td>FC Barcelona</td></tr>
+        <tr><td>Wembley Stadium</td><td>Londýn · Anglicko</td><td><strong>90 000</strong></td><td>Anglicko</td></tr>
+        <tr><td>Santiago Bernabéu</td><td>Madrid · Španielsko</td><td><strong>~81 000</strong></td><td>Real Madrid</td></tr>
+        <tr><td>San Siro</td><td>Miláno · Taliansko</td><td><strong>~75 817</strong></td><td>AC Miláno / Inter Miláno</td></tr>
+        <tr><td>Allianz Arena</td><td>Mníchov · Nemecko</td><td><strong>75 000</strong></td><td>Bayern Mníchov</td></tr>
+        <tr><td>Anfield</td><td>Liverpool · Anglicko</td><td><strong>~61 276</strong></td><td>Liverpool FC</td></tr>
+        <tr><td>Etihad Stadium</td><td>Manchester · Anglicko</td><td><strong>~53 400</strong></td><td>Manchester City</td></tr>
+        <tr><td>Parc des Princes</td><td>Paríž · Francúzsko</td><td><strong>~47 929</strong></td><td>Paris Saint-Germain</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- ZAUJÍMAVOSTI -->
+<section class="section">
+    <h2>Zaujímavosti o štadiónoch</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>⚽ Wembley</h3>
+            <p>Na štadióne Wembley sa konali finále Ligy majstrov, zápasy Eura aj významné reprezentačné stretnutia a finálové zápasy anglických pohárov.</p>
+        </div>
+
+        <div class="card">
+            <h3>⚽ Camp Nou</h3>
+            <p>Dlhé roky patril medzi najväčšie futbalové štadióny v Európe a jeho premena počíta s modernými tribúnami aj novou strešnou konštrukciou.</p>
+        </div>
+
+        <div class="card">
+            <h3>⚽ Santiago Bernabéu</h3>
+            <p>Po rekonštrukcii dokáže prispôsobiť ihrisko aj strechu rôznym podujatiam a patrí medzi technologicky najmodernejšie futbalové arény.</p>
+        </div>
+    </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+    <h2>Novinky zo sveta futbalu</h2>
+    <p>Prihlás sa na odber futbalových noviniek.</p>
+
+    <form onsubmit="event.preventDefault(); this.innerHTML='<p>Ďakujeme, odber bol zaregistrovaný ✅</p>';">
+        <input type="email" placeholder="Tvoj email" required>
+        <button type="submit">Odoberať</button>
+    </form>
+</section>
+
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h3>FootballWorld</h3>
+            <p>Futbalové informácie na jednom mieste.</p>
+        </div>
+        <div>
+            <h3>Obsah</h3>
+            <p><a href="sutaze.html">Ligy</a></p>
+            <p><a href="timy.html">Tímy</a></p>
+            <p><a href="hraci.html">Hráči</a></p>
+            <p><a href="stadiony.html">Štadióny</a></p>
+        </div>
+        <div>
+            <h3>Kontakt</h3>
+            <p>info@footballworld.sk</p>
+            <p>+421 900 000 000</p>
+        </div>
+    </div>
+
+    <hr>
+
+    <p class="copyright">© 2026 FootballWorld</p>
+</footer>
+
+<!-- MODÁLNE OKNO S DETAILOM ŠTADIÓNA -->
+<div id="stadiumModal" class="team-modal" onclick="if(event.target===this) closeStadiumModal()">
+    <div class="team-modal-box">
+        <button class="modal-close" onclick="closeStadiumModal()">✕</button>
+        <div class="team-modal-header">
+            <img id="sImg" src="" alt="Fotka štadióna" class="stadium-modal-img" onerror="this.style.display='none'">
+            <div>
+                <h2 id="sName" class="team-modal-title"></h2>
+                <p id="sMeta" class="team-modal-country"></p>
+            </div>
+        </div>
+        <div class="modal-grid">
+            <p><strong>🏟️ Kapacita a otvorenie:</strong> <span id="sCap"></span></p>
+            <p><strong>⚽ Domáci tím:</strong> <span id="sClub"></span></p>
+            <p><strong>📝 Popis:</strong> <span id="sDesc"></span></p>
+            <p><strong>✨ Zaujímavosť:</strong> <span id="sFact"></span></p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .stadium-desc{
+        font-size:14px;
+        line-height:1.5;
+        margin-top:8px;
+    }
+    .stadium-modal-img{
+        width:92px;
+        height:68px;
+        object-fit:cover;
+        border-radius:12px;
+        border:1px solid #00e5ff;
+    }
+</style>
+
+<script src="script.js"></script>
+<script>
+    const STADIUMS_DATA = [
+        {
+            name: "Santiago Bernabéu",
+            meta: "Madrid · 🇪🇸 Španielsko",
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Estadio_Santiago_Bernab%C3%A9u_01.jpg/900px-Estadio_Santiago_Bernab%C3%A9u_01.jpg",
+            cap: "Približne 81 000 divákov · Otvorený v roku 1947",
+            club: "Real Madrid CF",
+            desc: "Ikonický stánok v srdci Madridu po rozsiahlej modernej prestavbe so zaťahovacou strechou, 360° videopásom a multifunkčným využitím.",
+            fact: "Štadión je pomenovaný po bývalom hráčovi, trénerovi a prezidentovi Realu Madrid Santiagovi Bernabéuovi."
+        },
+        {
+            name: "Camp Nou",
+            meta: "Barcelona · 🇪🇸 Španielsko",
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Camp_Nou_aerial_%28cropped%29.jpg/900px-Camp_Nou_aerial_%28cropped%29.jpg",
+            cap: "Približne 99 000 divákov · Otvorený v roku 1957",
+            club: "FC Barcelona",
+            desc: "Legendárny katalánsky štadión a historicky najväčší futbalový stánok v Európe, ktorý prechádza modernizáciou v rámci projektu Espai Barça.",
+            fact: "V roku 1957 nahradil pôvodný štadión Les Corts a hostil zápasy Majstrovstiev sveta 1982 aj finále Ligy majstrov."
+        },
+        {
+            name: "Wembley Stadium",
+            meta: "Londýn · 🏴󠁧󠁢󠁥󠁮󠁧󠁿 Anglicko",
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Wembley_Stadium_interior.jpg/900px-Wembley_Stadium_interior.jpg",
+            cap: "90 000 divákov · Otvorený v roku 2007",
+            club: "Anglická futbalová reprezentácia",
+            desc: "Symbol anglického futbalu rozpoznateľný podľa 133 metrov vysokého oblúka. Hostí zápasy národného tímu, finále FA Cupu aj európske finále.",
+            fact: "Oceľový oblúk nad štadiónom má rozpätie 315 metrov a je najdlhšou jednopodporovou strešnou konštrukciou svojho druhu na svete."
+        },
+        {
+            name: "Allianz Arena",
+            meta: "Mníchov · 🇩🇪 Nemecko",
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Allianz_Arena_in_M%C3%BCnchen_%282014%29.jpg/900px-Allianz_Arena_in_M%C3%BCnchen_%282014%29.jpg",
+            cap: "75 000 divákov · Otvorený v roku 2005",
+            club: "FC Bayern Mníchov",
+            desc: "Futuristická stavba s nafukovacími ETFE panelmi na fasáde, ktorá dokáže meniť farebné podsvietenie a patrí medzi najmodernejšie štadióny Nemecka.",
+            fact: "Štadión hostil otvárací zápas Majstrovstiev sveta 2006 aj zápasy EURO 2020 a EURO 2024."
+        },
+        {
+            name: "Anfield",
+            meta: "Liverpool · 🏴󠁧󠁢󠁥󠁮󠁧󠁿 Anglicko",
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Anfield_stadium_panorama.jpg/900px-Anfield_stadium_panorama.jpg",
+            cap: "Približne 61 276 divákov · Otvorený v roku 1884",
+            club: "Liverpool FC",
+            desc: "Historický anglický štadión preslávený tribunou The Kop a hymnou You'll Never Walk Alone, ktorá vytvára silnú atmosféru pri európskych večeroch.",
+            fact: "Po dostavbe novej tribúny Anfield Road patrí medzi najväčšie klubové štadióny v anglickej Premier League."
+        },
+        {
+            name: "Parc des Princes",
+            meta: "Paríž · 🇫🇷 Francúzsko",
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Parc_des_Princes_-_Paris.jpg/900px-Parc_des_Princes_-_Paris.jpg",
+            cap: "Približne 47 929 divákov · Súčasná podoba z roku 1972",
+            club: "Paris Saint-Germain",
+            desc: "Charakteristický parížsky štadión s výrazným betónovým skeletom tribún, ktorý hostil finále veľkých turnajov aj kľúčové zápasy Ligue 1 a Ligy majstrov.",
+            fact: "Tribúny sú navrhnuté tak, aby sa v nich nenachádzal jediný stĺp brániaci výhľadu na ihrisko."
+        },
+        {
+            name: "Etihad Stadium",
+            meta: "Manchester · 🏴󠁧󠁢󠁥󠁮󠁧󠁿 Anglicko",
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Etihad_Stadium_Manchester.jpg/900px-Etihad_Stadium_Manchester.jpg",
+            cap: "Približne 53 400 divákov · Otvorený v roku 2002",
+            club: "Manchester City FC",
+            desc: "Moderný manchesterský štadión pôvodne postavený pre Hry Commonwealthu 2002 a od roku 2003 domovský stánok Manchesteru City.",
+            fact: "Bol jedným z prvých štadiónov v Anglicku, kde zaviedli tzv. safe standing zóny pre bezpečné státie fanúšikov."
+        },
+        {
+            name: "San Siro (Giuseppe Meazza)",
+            meta: "Miláno · 🇮🇹 Taliansko",
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/San_Siro_stadium_Milan.jpg/900px-San_Siro_stadium_Milan.jpg",
+            cap: "Približne 75 817 divákov · Otvorený v roku 1926",
+            club: "AC Miláno & Inter Miláno",
+            desc: "Jeden z najznámejších futbalových štadiónov na svete so špirálovitými vežami, kde hrajú svoje domáce zápasy dva slávne milánske veľkokluby.",
+            fact: "Oficiálne nesie meno Giuseppeho Meazzu, dvojnásobného majstra sveta, ktorý hral za oba milánske kluby."
+        }
+    ];
+
+    function filterStadiums(country, btn){
+        document.querySelectorAll("#stadiumFilters .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        document.querySelectorAll("#stadiumsGrid .card").forEach(card => {
+            card.style.display = (country === "all" || card.dataset.country === country) ? "" : "none";
+        });
+    }
+
+    function openStadiumModal(index){
+        const s = STADIUMS_DATA[index];
+        if (!s) return;
+
+        const imgEl = document.getElementById("sImg");
+        imgEl.style.display = "block";
+        imgEl.src = s.img;
+        imgEl.alt = s.name;
+
+        document.getElementById("sName").textContent = s.name;
+        document.getElementById("sMeta").textContent = s.meta;
+        document.getElementById("sCap").textContent = s.cap;
+        document.getElementById("sClub").textContent = s.club;
+        document.getElementById("sDesc").textContent = s.desc;
+        document.getElementById("sFact").textContent = s.fact;
+
+        document.getElementById("stadiumModal").classList.add("open");
+    }
+
+    function closeStadiumModal(){
+        document.getElementById("stadiumModal").classList.remove("open");
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="sk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hráči | FootballWorld</title>
+    <meta name="description" content="Kompletná databáza hráčov: útočníci, stredopoliari, obrancovia a brankári, ich história, štatistiky, rating, hodnota a trofeje.">
+
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+<header>
+    <div class="logo">⚽ FootballWorld</div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Domov</a></li>
+            <li><a href="sutaze.html">Ligy</a></li>
+            <li><a href="timy.html">Tímy</a></li>
+            <li><a href="hraci.html" class="active">Hráči</a></li>
+            <li><a href="stadiony.html">Štadióny</a></li>
+            <li><a href="galeria.html">Galéria</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero-small">
+    <div class="hero-content">
+        <span class="badge">DATABÁZA HVIEZD</span>
+        <h1>Futbaloví Hráči</h1>
+        <p>Útočníci, stredopoliari, obrancovia a brankári – história, štatistiky, rating, trofeje a trhová hodnota na jednom mieste.</p>
+    </div>
+</section>
+
+<!-- VYHĽADÁVANIE, FILTROVANIE A KARTY HRÁČOV -->
+<section class="section">
+    <h2>Vyhľadávanie a filter hráčov</h2>
+
+    <input
+            type="text"
+            id="searchPlayer"
+            placeholder="Napíš meno hráča, pozíciu, klub, krajinu alebo trofej (napr. Brankár, Stopér, Zlatá lopta, Real Madrid)...">
+
+    <div class="team-filters" id="playerFilters">
+        <button class="filter-btn active" data-pos="all" onclick="filterPlayers('all', this)">Všetci (17)</button>
+        <button class="filter-btn" data-pos="attack" onclick="filterPlayers('attack', this)">⚡ Útočníci &amp; krídla (6)</button>
+        <button class="filter-btn" data-pos="midfield" onclick="filterPlayers('midfield', this)">🎯 Stredopoliari (4)</button>
+        <button class="filter-btn" data-pos="defense" onclick="filterPlayers('defense', this)">🛡️ Obrancovia (4)</button>
+        <button class="filter-btn" data-pos="goalkeeper" onclick="filterPlayers('goalkeeper', this)">🧤 Brankári (3)</button>
+    </div>
+
+    <div class="cards" id="playersGrid">
+
+        <!-- 0. KYLIAN MBAPPÉ -->
+        <div class="card player-card2" data-pos="attack">
+            <div class="player-photo">
+                <span class="initials">KM</span>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/2019-07-17_SG_Dynamo_Dresden_vs._Paris_Saint-Germain_by_Sandro_Halank%E2%80%93129_%28cropped%29.jpg/600px-2019-07-17_SG_Dynamo_Dresden_vs._Paris_Saint-Germain_by_Sandro_Halank%E2%80%93129_%28cropped%29.jpg" alt="Kylian Mbappé" onerror="this.remove()">
+                <span class="num">#9</span>
+            </div>
+            <div class="player-info">
+                <div class="player-top-meta">
+                    <span class="pill">Rating 92</span>
+                    <span class="value-tag">180 mil. €</span>
+                </div>
+                <h3>Kylian Mbappé</h3>
+                <p><strong>Klub:</strong> Real Madrid</p>
+                <p><strong>Pozícia:</strong> Útočník · 27 rokov · 🇫🇷 Francúzsko</p>
+                <p class="player-summary"><strong>História:</strong> Vyrástol v Bondy a zažiaril v AS Monaco, následne sa stal najlepším strelcom histórie PSG a prestúpil do Realu Madrid.</p>
+                <p class="player-trophies"><strong>🏆 Trofeje:</strong> Majster sveta (2018), Liga národov UEFA (2021), 7x majster Ligue 1, Golden Boy (2017).</p>
+                <button type="button" class="team-btn" onclick="openPlayerModal(0)">Detail, kariéra a štatistiky</button>
+            </div>
+        </div>
+
+        <!-- 1. ERLING HAALAND -->
+        <div class="card player-card2" data-pos="attack">
+            <div class="player-photo">
+                <span class="initials">EH</span>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Erling_Haaland_2023_%28cropped%29.jpg/600px-Erling_Haaland_2023_%28cropped%29.jpg" alt="Erling Haaland" onerror="this.remove()">
+                <span class="num">#9</span>
+            </div>
+            <div class="player-info">
+                <div class="player-top-meta">
+                    <span class="pill">Rating 92</span>
+                    <span class="value-tag">200 mil. €</span>
+                </div>
+                <h3>Erling Haaland</h3>
+                <p><strong>Klub:</strong> Manchester City</p>
+                <p><strong>Pozícia:</strong> Útočník · 26 rokov · 🇳🇴 Nórsko</p>
+                <p class="player-summary"><strong>História:</strong> Začínal v Bryne a Molde, prelom spravil v Red Bulle Salzburg a Borussii Dortmund, v Manchestri City získal treble.</p>
+                <p class="player-trophies"><strong>🏆 Trofeje:</strong> Liga majstrov (2022/23), 2x Premier League, FA Cup, Gerd Müller Trophy (2023).</p>
+                <button type="button" class="team-btn" onclick="openPlayerModal(1)">Detail, kariéra a štatistiky</button>
+            </div>
+        </div>
+
+        <!-- 2. JUDE BELLINGHAM -->
+        <div class="card player-card2" data-pos="midfield">
+            <div class="player-photo">
+                <span class="initials">JB</span>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Jude_Bellingham_-_240422_190551-2_%28cropped%29.jpg/600px-25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Jude_Bellingham_-_240422_190551-2_%28cropped%29.jpg" alt="Jude Bellingham" onerror="this.remove()">
+                <span class="num">#5</span>
+            </div>
+            <div class="player-info">
+                <div class="player-top-meta">
+                    <span class="pill">Rating 91</span>
+                    <span class="value-tag">180 mil. €</span>
+                </div>
+                <h3>Jude Bellingham</h3>
+                <p><strong>Klub:</strong> Real Madrid</p>
+                <p><strong>Pozícia:</strong> Stredopoliar · 23 rokov · 🏴󠁧󠁢󠁥󠁮󠁧󠁿 Anglicko</p>
+                <p class="player-summary"><strong>História:</strong> Debutoval v prvom tíme Birminghamu City v 16 rokoch, dozrel v Borussii Dortmund a v Madride okamžite ovládol La Ligu.</p>
+                <p class="player-trophies"><strong>🏆 Trofeje:</strong> Liga majstrov (2023/24), La Liga (2023/24), Kopa Trophy (2023), 3. miesto Zlatá lopta (2024).</p>
+                <button type="button" class="team-btn" onclick="openPlayerModal(2)">Detail, kariéra a štatistiky</button>
+            </div>
+        </div>
+
+        <!-- 3. VINÍCIUS JÚNIOR -->
+        <div class="card player-card2" data-pos="attack">
+            <div class="player-photo">
+                <span class="initials">VJ</span>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Vin%C3%ADcius_J%C3%BAnior_2022.jpg/600px-Vin%C3%ADcius_J%C3%BAnior_2022.jpg" alt="Vinícius Júnior" onerror="this.remove()">
+                <span class="num">#7</span>
+            </div>
+            <div class="player-info">
+                <div class="player-top-meta">
+                    <span class="pill">Rating 91</span>
+                    <span class="value-tag">200 mil. €</span>
+                </div>
+                <h3>Vinícius Júnior</h3>
+                <p><strong>Klub:</strong> Real Madrid</p>
+                <p><strong>Pozícia:</strong> Ľavé krídlo · 26 rokov · 🇧🇷 Brazília</p>
+                <p class="player-summary"><strong>História:</strong> Odchovanec brazílskeho Flamenga prišiel do Realu Madrid ako tínedžer a vypracoval sa na kľúčovú hviezdu európskych finále.</p>
+                <p class="player-trophies"><strong>🏆 Trofeje:</strong> 2x Liga majstrov (2021/22, 2023/24), 3x La Liga, 2. miesto Zlatá lopta (2024).</p>
+                <button type="button" class="team-btn" onclick="openPlayerModal(3)">Detail, kariéra a štatistiky</button>
+            </div>
+        </div>
+
+        <!-- 4. LAMINE YAMAL -->
+        <div class="card player-card2" data-pos="attack">
+            <div class="player-photo">
+                <span class="initials">LY</span>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Lamine_Yamal_2024.jpg/600px-Lamine_Yamal_2024.jpg" alt="Lamine Yamal" onerror="this.remove()">
+                <span class="num">#19</span>
+            </div>
+            <div class="player-info">
+                <div class="player-top-meta">
+                    <span class="pill">Rating 90</span>
+                    <span class="value-tag">180 mil. €</span>
+                </div>
+                <h3>Lamine Yamal</h3>
+                <p><strong>Klub:</strong> FC Barcelona</p>
+                <p><strong>Pozícia:</strong> Pravé krídlo · 19 rokov · 🇪🇸 Španielsko</p>
+                <p class="player-summary"><strong>História:</strong> Zázračný odchovanec akadémie La Masia prepísal rekordy najmladších strelcov a asistentov v La Lige, Lige majstrov aj na ME.</p>
+                <p class="player-trophies"><strong>🏆 Trofeje:</strong> Majster Európy EURO 2024, La Liga (2022/23), Kopa Trophy (2024), 8. miesto Zlatá lopta (2024).</p>
+                <button type="button" class="team-btn" onclick="openPlayerModal(4)">Detail, kariéra a štatistiky</button>
+            </div>
+        </div>
+
+        <!-- 5. HARRY KANE -->
+        <div class="card player-card2" data-pos="attack">
+            <div class="player-photo">
+                <span class="initials">HK</span>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Harry_Kane_in_Russia_2018.jpg/600px-Harry_Kane_in_Russia_2018.jpg" alt="Harry Kane" onerror="this.remove()">
+                <span class="num">#9</span>
+            </div>
+            <div class="player-info">
+                <div class="player-top-meta">
+                    <span class="pill">Rating 90</span>
+                    <span class="value-tag">90 mil. €</span>
+                </div>
+                <h3>Harry Kane</h3>
+                <p><strong>Klub:</strong> Bayern Mníchov</p>
+                <p><strong>Pozícia:</strong> Útočník · 33 rokov · 🏴󠁧󠁢󠁥󠁮󠁧󠁿 Anglicko</p>
+                <p class="player-summary"><strong>História:</strong> Po hosťovaniach sa stal najlepším strelcom histórie Tottenhamu a anglickej reprezentácie, neskôr zamieril do Bayernu Mníchov.</p>
+                <p class="player-trophies"><strong>🏆 Trofeje:</strong> Zlatá kopačka MS 2018, 3x Zlatá kopačka Premier League, Gerd Müller Trophy (2024).</p>
+                <button type="button" class="team-btn" onclick="openPlayerModal(5)">Detail, kariéra a štatistiky</button>
+            </div>
+        </div>
+
+        <!-- 6. RODRI -->
+        <div class="card player-card2" data-pos="midfield">
+            <div class="player-photo">
+                <span class="initials">RO</span>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Rodri_2024.jpg/600px-Rodri_2024.jpg" alt="Rodri" onerror="this.remove()">
+                <span class="num">#16</span>
+            </div>
+            <div class="player-info">
+                <div class="player-top-meta">
+                    <span class="pill">Rating 92</span>
+                    <span class="value-tag">130 mil. €</span>
+                </div>
+                <h3>Rodri</h3>
+                <p><strong>Klub:</strong> Manchester City</p>
+                <p><strong>Pozícia:</strong> Defenzívny stredopoliar · 30 rokov · 🇪🇸 Španielsko</p>
+                <p class="player-summary"><strong>História:</strong> Prešiel Villarrealom a Atléticom Madrid, v Manchestri City sa stal motorom hry a kľúčovým dirigentom zálohy.</p>
+                <p class="player-trophies"><strong>🏆 Trofeje:</strong> Zlatá lopta (2024), Majster Európy EURO 2024, Liga majstrov (2022/23), Liga národov UEFA (2023).</p>
+                <button type="button" class="team-btn" onclick="openPlayerModal(6)">Detail, kariéra a štatistiky</button>
+            </div>
+        </div>
+
+        <!-- 7. BUKAYO SAKA -->
+        <div class="card player-card2" data-pos="attack">
+            <div class="player-photo">
+                <span class="initials">BS</span>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Bukayo_Saka_2023.jpg/600px-Bukayo_Saka_2023.jpg" alt="Bukayo Saka" onerror="this.remove()">
+                <span class="num">#7</span>
+            </div>
+            <div class="player-info">
+                <div class="player-top-meta">
+                    <span class="pill">Rating 89</span>
+                    <span class="value-tag">150 mil. €</span>
+                </div>
+                <h3>Bukayo Saka</h3>
+                <p><strong>Klub:</strong> Arsenal</p>
+                <p><strong>Pozícia:</strong> Pravé krídlo · 25 rokov · 🏴󠁧󠁢󠁥󠁮󠁧󠁿 Anglicko</p>
+                <p class="player-summary"><strong>História:</strong> Odchovanec akadémie Hale End v Arsenale, kde vyrástol z ľavého obrancu na jedného z najnebezpečnejších krídelníkov Premier League.</p>
+                <p class="player-trophies"><strong>🏆 Trofeje:</strong> FA Cup (2019/20), 2x FA Community Shield, 2x PFA Young Player of the Year.</p>
+                <button type="button" class="team-btn" onclick="openPlayerModal(7)">Detail, kariéra a štatistiky</button>
+            </div>
+        </div>
+
+        <!-- 8. JAMAL MUSIALA -->
+        <div class="card player-card2" data-pos="midfield">
+            <div class="player-photo">
+                <span class="initials">JM</span>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Jamal_Musiala_2024.jpg/600px-Jamal_Musiala_2024.jpg" alt="Jamal Musiala" onerror="this.remove()">
+                <span class="num">#42</span>
+            </div>
+            <div class="player-info">
+                <div class="player-top-meta">
+                    <span class="pill">Rating 89</span>
+                    <span class="value-tag">140 mil. €</span>
+                </div>
+                <h3>Jamal Musiala</h3>
+                <p><strong>Klub:</strong> Bayern Mníchov</p>
+                <p><strong>Pozícia:</strong> Ofenzívny stredopoliar · 23 rokov · 🇩🇪 Nemecko</p>
+                <p class="player-summary"><strong>História:</strong> Futbalovo vyrastal v mládeži Chelsea a Southamptonu, v roku 2020 prestúpil do Bayernu Mníchov a zvolil reprezentáciu Nemecka.</p>
+                <p class="player-trophies"><strong>🏆 Trofeje:</strong> 4x majster Bundesligy, Liga majstrov (2019/20), MS klubov FIFA (2020), Nemecký superpohár.</p>
+                <button type="button" class="team-btn" onclick="openPlayerModal(8)">Detail, kariéra a štatistiky</button>
+            </div>
+        </div>
+
+        <!-- 9. FLORIAN WIRTZ -->
+        <div class="card player-card2" data-pos="midfield">
+            <div class="player-photo">
+                <span class="initials">FW</span>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Florian_Wirtz_2024.jpg/600px-Florian_Wirtz_2024.jpg" alt="Florian Wirtz" onerror="this.remove()">
+                <span class="num">#10</span>
+            </div>
+            <div class="player-info">
+                <div class="player-top-meta">
+                    <span class="pill">Rating 89</span>
+                    <span class="value-tag">140 mil. €</span>
+                </div>
+                <h3>Florian Wirtz</h3>
+                <p><strong>Klub:</strong> Bayer Leverkusen</p>
+                <p><strong>Pozícia:</strong> Ofenzívny stredopoliar · 23 rokov · 🇩🇪 Nemecko</p>
+                <p class="player-summary"><strong>História:</strong> Z 1. FC Köln prešiel do Leverkusenu, kde sa po ťažkom zranení kolena vrátil v životnej forme a doviedol klub k historickému double.</p>
+                <p class="player-trophies"><strong>🏆 Trofeje:</strong> Majster Bundesligy (2023/24), DFB-Pokal (2023/24), Nemecký superpohár (2024).</p>
+                <button type="button" class="team-btn" onclick="openPlayerModal(9)">Detail, kariéra a štatistiky</button>
+            </div>
+        </div>
+
+        <!-- 10. VIRGIL VAN DIJK -->
+        <div class="card player-card2" data-pos="defense">
+            <div class="player-photo">
+                <span class="initials">VD</span>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Virgil_van_Dijk_2022.jpg/600px-Virgil_van_Dijk_2022.jpg" alt="Virgil van Dijk" onerror="this.remove()">
+                <span class="num">#4</span>
+            </div>
+            <div class="player-info">
+                <div class="player-top-meta">
+                    <span class="pill">Rating 90</span>
+                    <span class="value-tag">30 mil. €</span>
+                </div>
+                <h3>Virgil van Dijk</h3>
+                <p><strong>Klub:</strong> Liverpool</p>
+                <p><strong>Pozícia:</strong> Stopér · 35 rokov · 🇳🇱 Holandsko</p>
+                <p class="player-summary"><strong>História:</strong> Cez Groningen a Celtic sa dostal do Southamptonu, v roku 2018 prestúpil do Liverpoolu a stal sa pilierom jeho defenzívy.</p>
+                <p class="player-trophies"><strong>🏆 Trofeje:</strong> Liga majstrov (2018/19), Premier League (2019/20), MS klubov FIFA (2019), UEFA Player of the Year (2019).</p>
+                <button type="button" class="team-btn" onclick="openPlayerModal(10)">Detail, kariéra a štatistiky</button>
+            </div>
+        </div>
+
+        <!-- 11. WILLIAM SALIBA -->
+        <div class="card player-card2" data-pos="defense">
+            <div class="player-photo">
+                <span class="initials">WS</span>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/William_Saliba_2023.jpg/600px-William_Saliba_2023.jpg" alt="William Saliba" onerror="this.remove()">
+                <span class="num">#2</span>
+            </div>
+            <div class="player-info">
+                <div class="player-top-meta">
+                    <span class="pill">Rating 89</span>
+                    <span class="value-tag">80 mil. €</span>
+                </div>
+                <h3>William Saliba</h3>
+                <p><strong>Klub:</strong> Arsenal</p>
+                <p><strong>Pozícia:</strong> Stopér · 25 rokov · 🇫🇷 Francúzsko</p>
+                <p class="player-summary"><strong>História:</strong> Začínal v Saint-Étienne, po hosťovaniach v Nice a Marseille sa v drese Arsenalu vypracoval medzi najlepších stopérov Premier League.</p>
+                <p class="player-trophies"><strong>🏆 Trofeje:</strong> 2x FA Community Shield, zaradenie do tímu sezóny PFA Premier League.</p>
+                <button type="button" class="team-btn" onclick="openPlayerModal(11)">Detail, kariéra a štatistiky</button>
+            </div>
+        </div>
+
+        <!-- 12. ACHRAF HAKIMI -->
+        <div class="card player-card2" data-pos="defense">
+            <div class="player-photo">
+                <span class="initials">AH</span>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Achraf_Hakimi_2022.jpg/600px-Achraf_Hakimi_2022.jpg" alt="Achraf Hakimi" onerror="this.remove()">
+                <span class="num">#2</span>
+            </div>
+            <div class="player-info">
+                <div class="player-top-meta">
+                    <span class="pill">Rating 88</span>
+                    <span class="value-tag">65 mil. €</span>
+                </div>
+                <h3>Achraf Hakimi</h3>
+                <p><strong>Klub:</strong> Paris Saint-Germain</p>
+                <p><strong>Pozícia:</strong> Pravý obranca · 28 rokov · 🇲🇦 Maroko</p>
+                <p class="player-summary"><strong>História:</strong> Odchovanec Realu Madrid zažiaril na hosťovaní v Borussii Dortmund, získal titul v Interi Miláno a zakotvil v PSG.</p>
+                <p class="player-trophies"><strong>🏆 Trofeje:</strong> Liga majstrov (2017/18), Serie A (2020/21), 3x Ligue 1, 4. miesto na MS 2022 s Marokom.</p>
+                <button type="button" class="team-btn" onclick="openPlayerModal(12)">Detail, kariéra a štatistiky</button>
+            </div>
+        </div>
+
+        <!-- 13. THEO HERNÁNDEZ -->
+        <div class="card player-card2" data-pos="defense">
+            <div class="player-photo">
+                <span class="initials">TH</span>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Theo_Hernandez_2022.jpg/600px-Theo_Hernandez_2022.jpg" alt="Theo Hernández" onerror="this.remove()">
+                <span class="num">#19</span>
+            </div>
+            <div class="player-info">
+                <div class="player-top-meta">
+                    <span class="pill">Rating 88</span>
+                    <span class="value-tag">60 mil. €</span>
+                </div>
+                <h3>Theo Hernández</h3>
+                <p><strong>Klub:</strong> AC Miláno</p>
+                <p><strong>Pozícia:</strong> Ľavý obranca · 29 rokov · 🇫🇷 Francúzsko</p>
+                <p class="player-summary"><strong>História:</strong> Prešiel mládežou Atlética Madrid, hral za Real Madrid a Real Sociedad, no najvýraznejšiu stopu zanechal v AC Miláno.</p>
+                <p class="player-trophies"><strong>🏆 Trofeje:</strong> Serie A (2021/22), Liga národov UEFA (2020/21), Taliansky superpohár.</p>
+                <button type="button" class="team-btn" onclick="openPlayerModal(13)">Detail, kariéra a štatistiky</button>
+            </div>
+        </div>
+
+        <!-- 14. ALISSON BECKER -->
+        <div class="card player-card2" data-pos="goalkeeper">
+            <div class="player-photo">
+                <span class="initials">AB</span>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Alisson_Becker_2019.jpg/600px-Alisson_Becker_2019.jpg" alt="Alisson Becker" onerror="this.remove()">
+                <span class="num">#1</span>
+            </div>
+            <div class="player-info">
+                <div class="player-top-meta">
+                    <span class="pill">Rating 90</span>
+                    <span class="value-tag">28 mil. €</span>
+                </div>
+                <h3>Alisson Becker</h3>
+                <p><strong>Klub:</strong> Liverpool</p>
+                <p><strong>Pozícia:</strong> Brankár · 34 rokov · 🇧🇷 Brazília</p>
+                <p class="player-summary"><strong>História:</strong> Začínal v brazílskom Internacionali, z AS Rím prestúpil v roku 2018 do Liverpoolu a stal sa jedným z najspoľahlivejších brankárov sveta.</p>
+                <p class="player-trophies"><strong>🏆 Trofeje:</strong> Liga majstrov (2018/19), Premier League (2019/20), Copa América (2019), Yashin Trophy (2019).</p>
+                <button type="button" class="team-btn" onclick="openPlayerModal(14)">Detail, kariéra a štatistiky</button>
+            </div>
+        </div>
+
+        <!-- 15. THIBAUT COURTOIS -->
+        <div class="card player-card2" data-pos="goalkeeper">
+            <div class="player-photo">
+                <span class="initials">TC</span>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Thibaut_Courtois_2018.jpg/600px-Thibaut_Courtois_2018.jpg" alt="Thibaut Courtois" onerror="this.remove()">
+                <span class="num">#1</span>
+            </div>
+            <div class="player-info">
+                <div class="player-top-meta">
+                    <span class="pill">Rating 90</span>
+                    <span class="value-tag">25 mil. €</span>
+                </div>
+                <h3>Thibaut Courtois</h3>
+                <p><strong>Klub:</strong> Real Madrid</p>
+                <p><strong>Pozícia:</strong> Brankár · 34 rokov · 🇧🇪 Belgicko</p>
+                <p class="player-summary"><strong>História:</strong> Presadil sa v Genku a Atléticu Madrid, chytal za Chelsea a od roku 2018 patrí medzi hlavné opory Realu Madrid.</p>
+                <p class="player-trophies"><strong>🏆 Trofeje:</strong> 2x Liga majstrov (2021/22, 2023/24), 3x La Liga, 2x Premier League, Zlatá rukavica MS 2018.</p>
+                <button type="button" class="team-btn" onclick="openPlayerModal(15)">Detail, kariéra a štatistiky</button>
+            </div>
+        </div>
+
+        <!-- 16. GIANLUIGI DONNARUMMA -->
+        <div class="card player-card2" data-pos="goalkeeper">
+            <div class="player-photo">
+                <span class="initials">GD</span>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Gianluigi_Donnarumma_2021.jpg/600px-Gianluigi_Donnarumma_2021.jpg" alt="Gianluigi Donnarumma" onerror="this.remove()">
+                <span class="num">#99</span>
+            </div>
+            <div class="player-info">
+                <div class="player-top-meta">
+                    <span class="pill">Rating 89</span>
+                    <span class="value-tag">35 mil. €</span>
+                </div>
+                <h3>Gianluigi Donnarumma</h3>
+                <p><strong>Klub:</strong> Paris Saint-Germain</p>
+                <p><strong>Pozícia:</strong> Brankár · 27 rokov · 🇮🇹 Taliansko</p>
+                <p class="player-summary"><strong>História:</strong> Debutoval v Serie A za AC Miláno už v 16 rokoch, v roku 2021 pomohol Taliansku k titulu majstrov Európy a prestúpil do PSG.</p>
+                <p class="player-trophies"><strong>🏆 Trofeje:</strong> Majster Európy EURO 2020 (hráč turnaja), 3x Ligue 1, Taliansky superpohár.</p>
+                <button type="button" class="team-btn" onclick="openPlayerModal(16)">Detail, kariéra a štatistiky</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ŠTATISTICKÉ TABUĽKY -->
+<section class="section">
+    <h2>Prehľad štatistík a ocenení</h2>
+
+    <div class="league-grid-2col">
+        <div>
+            <h3 class="sub-table-title">⚽ Najlepší strelci (prehľad sezónnych lídrov)</h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>Hráč</th>
+                    <th>Klub</th>
+                    <th>Góly</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr><td>Erling Haaland</td><td>Manchester City</td><td><strong>31</strong></td></tr>
+                <tr><td>Kylian Mbappé</td><td>Real Madrid</td><td><strong>28</strong></td></tr>
+                <tr><td>Harry Kane</td><td>Bayern Mníchov</td><td><strong>24</strong></td></tr>
+                <tr><td>Mohamed Salah</td><td>Liverpool</td><td><strong>20</strong></td></tr>
+                <tr><td>Vinícius Júnior</td><td>Real Madrid</td><td><strong>18</strong></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div>
+            <h3 class="sub-table-title">🎯 Najviac asistencií (prehľad tvorcov hry)</h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>Hráč</th>
+                    <th>Klub</th>
+                    <th>Asistencie</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr><td>Bukayo Saka</td><td>Arsenal</td><td><strong>16</strong></td></tr>
+                <tr><td>Florian Wirtz</td><td>Bayer Leverkusen</td><td><strong>14</strong></td></tr>
+                <tr><td>Jamal Musiala</td><td>Bayern Mníchov</td><td><strong>12</strong></td></tr>
+                <tr><td>Lamine Yamal</td><td>FC Barcelona</td><td><strong>12</strong></td></tr>
+                <tr><td>Jude Bellingham</td><td>Real Madrid</td><td><strong>11</strong></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="league-grid-2col" style="margin-top:40px;">
+        <div>
+            <h3 class="sub-table-title">🛡️ Najvyššie hodnotení obrancovia</h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>Hráč</th>
+                    <th>Klub</th>
+                    <th>Rating</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr><td>Virgil van Dijk</td><td>Liverpool</td><td><strong>90</strong></td></tr>
+                <tr><td>William Saliba</td><td>Arsenal</td><td><strong>89</strong></td></tr>
+                <tr><td>Achraf Hakimi</td><td>Paris Saint-Germain</td><td><strong>88</strong></td></tr>
+                <tr><td>Theo Hernández</td><td>AC Miláno</td><td><strong>88</strong></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div>
+            <h3 class="sub-table-title">🧤 Najvyššie hodnotení brankári</h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>Hráč</th>
+                    <th>Klub</th>
+                    <th>Rating</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr><td>Alisson Becker</td><td>Liverpool</td><td><strong>90</strong></td></tr>
+                <tr><td>Thibaut Courtois</td><td>Real Madrid</td><td><strong>90</strong></td></tr>
+                <tr><td>Gianluigi Donnarumma</td><td>Paris Saint-Germain</td><td><strong>89</strong></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div style="margin-top:40px;">
+        <h3 class="sub-table-title">🏅 Zlatá lopta 2024 – poradie najlepších hráčov (France Football)</h3>
+        <table>
+            <thead>
+            <tr>
+                <th>#</th>
+                <th>Hráč</th>
+                <th>Klub (v čase hlasovania)</th>
+                <th>Body</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr><td><strong>1</strong></td><td>Rodri</td><td>Manchester City</td><td><strong>1 170</strong></td></tr>
+            <tr><td><strong>2</strong></td><td>Vinícius Júnior</td><td>Real Madrid</td><td><strong>1 129</strong></td></tr>
+            <tr><td><strong>3</strong></td><td>Jude Bellingham</td><td>Real Madrid</td><td><strong>917</strong></td></tr>
+            <tr><td><strong>5</strong></td><td>Erling Haaland</td><td>Manchester City</td><td><strong>432</strong></td></tr>
+            <tr><td><strong>6</strong></td><td>Kylian Mbappé</td><td>Paris Saint-Germain</td><td><strong>420</strong></td></tr>
+            <tr><td><strong>8</strong></td><td>Lamine Yamal</td><td>FC Barcelona</td><td><strong>383</strong></td></tr>
+            <tr><td><strong>10</strong></td><td>Harry Kane</td><td>Bayern Mníchov</td><td><strong>201</strong></td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- NAJHODNOTNEJŠÍ HRÁČI -->
+<section class="section">
+    <h2>Najhodnotnejší hráči</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>🏆 Erling Haaland</h3>
+            <p><strong>200 miliónov €</strong></p>
+            <p>Manchester City · Útočník</p>
+        </div>
+
+        <div class="card">
+            <h3>🏆 Vinícius Júnior</h3>
+            <p><strong>200 miliónov €</strong></p>
+            <p>Real Madrid · Ľavé krídlo</p>
+        </div>
+
+        <div class="card">
+            <h3>🏆 Kylian Mbappé</h3>
+            <p><strong>180 miliónov €</strong></p>
+            <p>Real Madrid · Útočník</p>
+        </div>
+
+        <div class="card">
+            <h3>🏆 Jude Bellingham &amp; Lamine Yamal</h3>
+            <p><strong>180 miliónov €</strong></p>
+            <p>Real Madrid / FC Barcelona</p>
+        </div>
+    </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+    <h2>Sleduj futbalové hviezdy</h2>
+    <p>Dostávaj najnovšie informácie o hráčoch, prestupoch a štatistikách.</p>
+
+    <form onsubmit="event.preventDefault(); this.innerHTML='<p>Ďakujeme, prihlásenie bolo úspešné ✅</p>';">
+        <input type="email" placeholder="Tvoj email" required>
+        <button type="submit">Prihlásiť sa</button>
+    </form>
+</section>
+
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h3>FootballWorld</h3>
+            <p>Najväčšia futbalová databáza.</p>
+        </div>
+        <div>
+            <h3>Obsah</h3>
+            <p><a href="sutaze.html">Ligy</a></p>
+            <p><a href="timy.html">Tímy</a></p>
+            <p><a href="hraci.html">Hráči</a></p>
+            <p><a href="stadiony.html">Štadióny</a></p>
+        </div>
+        <div>
+            <h3>Kontakt</h3>
+            <p>info@footballworld.sk</p>
+            <p>+421 900 000 000</p>
+        </div>
+    </div>
+
+    <hr>
+
+    <p class="copyright">© 2026 FootballWorld</p>
+</footer>
+
+<!-- MODÁLNE OKNO S DETAILOM HRÁČA -->
+<div id="playerModal" class="team-modal" onclick="if(event.target===this) closePlayerModal()">
+    <div class="team-modal-box">
+        <button class="modal-close" onclick="closePlayerModal()">✕</button>
+        <div class="team-modal-header">
+            <img id="pImg" src="" alt="Fotka hráča" class="player-modal-img" onerror="this.style.display='none'">
+            <div>
+                <h2 id="pName" class="team-modal-title"></h2>
+                <p id="pSub" class="team-modal-country"></p>
+            </div>
+        </div>
+        <div class="modal-grid">
+            <p><strong>⭐ Rating &amp; Hodnota:</strong> <span id="pRatingValue"></span></p>
+            <p><strong>📊 Štatistiky (prehľad):</strong> <span id="pStats"></span></p>
+            <p><strong>📜 História a kluby:</strong> <span id="pHistory"></span></p>
+            <p><strong>🏆 Trofeje a ocenenia:</strong> <span id="pTrophies"></span></p>
+            <p><strong>⚡ Herný profil:</strong> <span id="pStyle"></span></p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .player-top-meta{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:10px;
+        margin-bottom:10px;
+    }
+    .value-tag{
+        font-family:'Orbitron',sans-serif;
+        font-size:13px;
+        font-weight:700;
+        color:#ffffff;
+        background:rgba(157,0,255,.22);
+        border:1px solid rgba(157,0,255,.55);
+        padding:4px 12px;
+        border-radius:20px;
+    }
+    .player-summary,
+    .player-trophies{
+        font-size:14px;
+        line-height:1.5;
+    }
+    .league-grid-2col{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:30px;
+    }
+    .sub-table-title{
+        margin-bottom:16px;
+        text-align:left;
+    }
+    .player-modal-img{
+        width:72px;
+        height:72px;
+        object-fit:cover;
+        object-position:top center;
+        border-radius:16px;
+        border:1px solid #00e5ff;
+    }
+    @media(max-width:820px){
+        .league-grid-2col{
+            grid-template-columns:1fr;
+        }
+    }
+</style>
+
+<script src="script.js"></script>
+<script>
+    const PLAYERS_DATA = [
+        {
+            name: "Kylian Mbappé",
+            sub: "🇫🇷 Francúzsko · 27 rokov · Útočník (#9)",
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/2019-07-17_SG_Dynamo_Dresden_vs._Paris_Saint-Germain_by_Sandro_Halank%E2%80%93129_%28cropped%29.jpg/600px-2019-07-17_SG_Dynamo_Dresden_vs._Paris_Saint-Germain_by_Sandro_Halank%E2%80%93129_%28cropped%29.jpg",
+            ratingValue: "Rating 92 · Trhová hodnota 180 mil. €",
+            stats: "Viac než 300 gólov v seniorskej klubovej kariére a cez 45 gólov v drese francúzskej reprezentácie",
+            history: "AS Monaco (2015–2017) → Paris Saint-Germain (2017–2024, najlepší strelec histórie klubu) → Real Madrid (od 2024).",
+            trophies: "Majster sveta (2018), Liga národov UEFA (2021), 7x majster Ligue 1, Golden Boy (2017).",
+            style: "Extrémna akcelerácia, presné zakončenie z uhla a nebezpečenstvo pri nábehoch za obranu."
+        },
+        {
+            name: "Erling Haaland",
+            sub: "🇳🇴 Nórsko · 26 rokov · Útočník (#9)",
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Erling_Haaland_2023_%28cropped%29.jpg/600px-Erling_Haaland_2023_%28cropped%29.jpg",
+            ratingValue: "Rating 92 · Trhová hodnota 200 mil. €",
+            stats: "Viac než 250 klubových gólov a rekordný strelecký priemer v Premier League aj v Lige majstrov",
+            history: "Bryne FK → Molde FK → Red Bull Salzburg (2019–2020) → Borussia Dortmund (2020–2022) → Manchester City (od 2022).",
+            trophies: "Liga majstrov (2022/23), 2x Premier League, FA Cup, Gerd Müller Trophy (2023).",
+            style: "Fyzická dominancia, výbušnosť v pokutovom území, skvelá hra chrbtom k bráne a chladnokrvné zakončenie."
+        },
+        {
+            name: "Jude Bellingham",
+            sub: "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Anglicko · 23 rokov · Stredopoliar (#5)",
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Jude_Bellingham_-_240422_190551-2_%28cropped%29.jpg/600px-25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Jude_Bellingham_-_240422_190551-2_%28cropped%29.jpg",
+            ratingValue: "Rating 91 · Trhová hodnota 180 mil. €",
+            stats: "Kombinácia gólov, asistencií a defenzívnych zákrokov na pozícii box-to-box aj ofenzívneho stredopoliara",
+            history: "Birmingham City (2019–2020) → Borussia Dortmund (2020–2023) → Real Madrid (od 2023).",
+            trophies: "Liga majstrov (2023/24), La Liga (2023/24), Kopa Trophy (2023), 3. miesto Zlatá lopta (2024).",
+            style: "Všestrannosť, fyzická sila, neskoré nábehy do šestnástky a vodcovstvo v náročných zápasoch."
+        },
+        {
+            name: "Vinícius Júnior",
+            sub: "🇧🇷 Brazília · 26 rokov · Ľavé krídlo (#7)",
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Vin%C3%ADcius_J%C3%BAnior_2022.jpg/600px-Vin%C3%ADcius_J%C3%BAnior_2022.jpg",
+            ratingValue: "Rating 91 · Trhová hodnota 200 mil. €",
+            stats: "Skóroval vo viacerých finále Ligy majstrov a patrí medzi lídrov v úspešných kľučkách 1 na 1",
+            history: "CR Flamengo (2017–2018) → Real Madrid (od 2018, prechod z nádejného talentu na kľúčovú oporu).",
+            trophies: "2x Liga majstrov (2021/22, 2023/24), 3x La Liga, 2. miesto Zlatá lopta (2024).",
+            style: "Nečakané kľučky, rýchlosť s loptou na nohe, odvaha v súbojoch 1 na 1 a rozhodujúce momenty."
+        },
+        {
+            name: "Lamine Yamal",
+            sub: "🇪🇸 Španielsko · 19 rokov · Pravé krídlo (#19)",
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Lamine_Yamal_2024.jpg/600px-Lamine_Yamal_2024.jpg",
+            ratingValue: "Rating 90 · Trhová hodnota 180 mil. €",
+            stats: "Najmladší hráč v histórii finále ME a jeden z najproduktívnejších krídelníkov v asistenciách",
+            history: "La Masia / FC Barcelona (debut v prvom tíme v apríli 2023 vo veku 15 rokov).",
+            trophies: "Majster Európy EURO 2024, La Liga (2022/23), Kopa Trophy (2024), 8. miesto Zlatá lopta (2024).",
+            style: "Ľavačka s výnimočným citom pre prihrávku, dribling v stiesnenom priestore a strely z diaľky."
+        },
+        {
+            name: "Harry Kane",
+            sub: "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Anglicko · 33 rokov · Útočník (#9)",
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Harry_Kane_in_Russia_2018.jpg/600px-Harry_Kane_in_Russia_2018.jpg",
+            ratingValue: "Rating 90 · Trhová hodnota 90 mil. €",
+            stats: "Viac než 400 gólov v seniorskej kariére, najlepší strelec Tottenhamu aj anglickej reprezentácie",
+            history: "Tottenham Hotspur (s hosťovaniami v Leyton Orient, Millwall, Norwichi a Leicesteri) → Bayern Mníchov (od 2023).",
+            trophies: "Zlatá kopačka MS 2018, 3x Zlatá kopačka Premier League, Gerd Müller Trophy (2024).",
+            style: "Komplexný hrotový útočník – dokáže dať gól z každej pozície aj rozdať dlhé prihrávky zo stredu poľa."
+        },
+        {
+            name: "Rodri",
+            sub: "🇪🇸 Španielsko · 30 rokov · Defenzívny stredopoliar (#16)",
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Rodri_2024.jpg/600px-Rodri_2024.jpg",
+            ratingValue: "Rating 92 · Trhová hodnota 130 mil. €",
+            stats: "Držiteľ Zlatej lopty 2024 (1 170 bodov) s dlhou sériou zápasov bez prehry v klubovom aj reprezentačnom drese",
+            history: "Villarreal CF (2015–2018) → Atlético Madrid (2018–2019) → Manchester City (od 2019).",
+            trophies: "Zlatá lopta (2024), Majster Európy EURO 2024, Liga majstrov (2022/23), Liga národov UEFA (2023).",
+            style: "Dokonalé čítanie hry, presnosť rozohrávky pod tlakom, získavanie lôpt a strely spoza šestnástky."
+        },
+        {
+            name: "Bukayo Saka",
+            sub: "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Anglicko · 25 rokov · Pravé krídlo (#7)",
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Bukayo_Saka_2023.jpg/600px-Bukayo_Saka_2023.jpg",
+            ratingValue: "Rating 89 · Trhová hodnota 150 mil. €",
+            stats: "Dvojciferné počty gólov aj asistencií v každej z posledných sezón Premier League",
+            history: "Akadémia Arsenal FC → prvý tím Arsenalu (od 2018), stabilný člen anglickej reprezentácie od EURO 2020.",
+            trophies: "FA Cup (2019/20), 2x FA Community Shield, 2x PFA Young Player of the Year.",
+            style: "Inteligentný pohyb, silná ľavačka, presné centre a veľká pracovitosť smerom dozadu."
+        },
+        {
+            name: "Jamal Musiala",
+            sub: "🇩🇪 Nemecko · 23 rokov · Ofenzívny stredopoliar (#42)",
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Jamal_Musiala_2024.jpg/600px-Jamal_Musiala_2024.jpg",
+            ratingValue: "Rating 89 · Trhová hodnota 140 mil. €",
+            stats: "Jeden z najefektívnejších driblérov v Bundeslige s pravidelným príspevkom gólov a asistencií",
+            history: "Mládež Chelsea / Southampton → FC Bayern Mníchov (od 2020).",
+            trophies: "4x majster Bundesligy, Liga majstrov (2019/20), MS klubov FIFA (2020), Nemecký superpohár.",
+            style: "Nízke ťažisko, ľahkosť v kľučkách na malom priestore a tvorba šancí medzi líniami."
+        },
+        {
+            name: "Florian Wirtz",
+            sub: "🇩🇪 Nemecko · 23 rokov · Ofenzívny stredopoliar (#10)",
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Florian_Wirtz_2024.jpg/600px-Florian_Wirtz_2024.jpg",
+            ratingValue: "Rating 89 · Trhová hodnota 140 mil. €",
+            stats: "Jeden z najlepších tvorcov hry v Európe s vysokým počtom gólových prihrávok a kľúčových prihrávok",
+            history: "1. FC Köln (mládež) → Bayer 04 Leverkusen (debut v Bundeslige v máji 2020).",
+            trophies: "Majster Bundesligy (2023/24), DFB-Pokal (2023/24), Nemecký superpohár (2024).",
+            style: "Vynikajúce videnie ihriska, prvé dotyky otvárajúce priestor a kreativita v finálnej tretine."
+        },
+        {
+            name: "Virgil van Dijk",
+            sub: "🇳🇱 Holandsko · 35 rokov · Stopér (#4)",
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Virgil_van_Dijk_2022.jpg/600px-Virgil_van_Dijk_2022.jpg",
+            ratingValue: "Rating 90 · Trhová hodnota 30 mil. €",
+            stats: "Viac než 250 zápasov v Premier League, desiatky čistých kont a vysoká úspešnosť v hlavičkových súbojoch",
+            history: "FC Groningen → Celtic FC → Southampton FC → Liverpool FC (od 2018).",
+            trophies: "Liga majstrov (2018/19), Premier League (2019/20), MS klubov FIFA (2019), UEFA Player of the Year (2019).",
+            style: "Vzdušná nadvláda, pokoj pri rozohrávke, čítanie hry a organizovanie celej obrany."
+        },
+        {
+            name: "William Saliba",
+            sub: "🇫🇷 Francúzsko · 25 rokov · Stopér (#2)",
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/William_Saliba_2023.jpg/600px-William_Saliba_2023.jpg",
+            ratingValue: "Rating 89 · Trhová hodnota 80 mil. €",
+            stats: "Jeden z najvyšších percentilových podielov vyhraných súbojov 1 na 1 medzi stopérmi v Európe",
+            history: "AS Saint-Étienne → Arsenal FC (s hosťovaniami v Nice a Olympique Marseille).",
+            trophies: "2x FA Community Shield, opakované zaradenie do tímu sezóny PFA Premier League.",
+            style: "Rýchlosť v otvorenom priestore, istota na lopte pod tlakom a agresivita v správny moment."
+        },
+        {
+            name: "Achraf Hakimi",
+            sub: "🇲🇦 Maroko · 28 rokov · Pravý obranca (#2)",
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Achraf_Hakimi_2022.jpg/600px-Achraf_Hakimi_2022.jpg",
+            ratingValue: "Rating 88 · Trhová hodnota 65 mil. €",
+            stats: "Desiatky gólov a asistencií z pozície krajného obrancu na klubovej aj reprezentačnej úrovni",
+            history: "Real Madrid → Borussia Dortmund (hosťovanie 2018–2020) → Inter Miláno (2020–2021) → Paris Saint-Germain (od 2021).",
+            trophies: "Liga majstrov (2017/18), Serie A (2020/21), 3x Ligue 1, 4. miesto na MS 2022 s Marokom.",
+            style: "Extrémna šprintérska rýchlosť, ofenzívne nábehy po krídle a dynamika v prechodovej fáze."
+        },
+        {
+            name: "Theo Hernández",
+            sub: "🇫🇷 Francúzsko · 29 rokov · Ľavý obranca (#19)",
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Theo_Hernandez_2022.jpg/600px-Theo_Hernandez_2022.jpg",
+            ratingValue: "Rating 88 · Trhová hodnota 60 mil. €",
+            stats: "Najproduktívnejší ľavý obranca v histórii AC Miláno z pohľadu strelených gólov v Serie A",
+            history: "Atlético Madrid → Real Madrid → Real Sociedad (hosťovanie) → AC Miláno (od 2019).",
+            trophies: "Serie A (2021/22), Liga národov UEFA (2020/21), Taliansky superpohár.",
+            style: "Mohutné výpady s loptou cez celé ihrisko, tvrdá strela a fyzická odolnosť."
+        },
+        {
+            name: "Alisson Becker",
+            sub: "🇧🇷 Brazília · 34 rokov · Brankár (#1)",
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Alisson_Becker_2019.jpg/600px-Alisson_Becker_2019.jpg",
+            ratingValue: "Rating 90 · Trhová hodnota 28 mil. €",
+            stats: "Viac než 100 čistých kont v Premier League a kľúčové zákroky v situáciách 1 na 1",
+            history: "SC Internacional → AS Rím (2016–2018) → Liverpool FC (od 2018).",
+            trophies: "Liga majstrov (2018/19), Premier League (2019/20), Copa América (2019), Yashin Trophy (2019).",
+            style: "Reflexy na čiare, výborné vybiehanie proti útočníkom a presná rozohrávka rukou aj nohou."
+        },
+        {
+            name: "Thibaut Courtois",
+            sub: "🇧🇪 Belgicko · 34 rokov · Brankár (#1)",
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Thibaut_Courtois_2018.jpg/600px-Thibaut_Courtois_2018.jpg",
+            ratingValue: "Rating 90 · Trhová hodnota 25 mil. €",
+            stats: "Rekordný počet zákrokov vo finále Ligy majstrov 2022 (9 zákrokov) a viaceré trofeje Zamora v La Lige",
+            history: "KRC Genk → Atlético Madrid (hosťovanie 2011–2014) → Chelsea FC (2014–2018) → Real Madrid (od 2018).",
+            trophies: "2x Liga majstrov (2021/22, 2023/24), 3x La Liga, 2x Premier League, Zlatá rukavica MS 2018.",
+            style: "Výšková dominancia (200 cm), pokrytie priestoru v šestnástke a zákroky v kľúčových momentoch."
+        },
+        {
+            name: "Gianluigi Donnarumma",
+            sub: "🇮🇹 Taliansko · 27 rokov · Brankár (#99)",
+            img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Gianluigi_Donnarumma_2021.jpg/600px-Gianluigi_Donnarumma_2021.jpg",
+            ratingValue: "Rating 89 · Trhová hodnota 35 mil. €",
+            stats: "Viac než 300 seniorských zápasov na najvyššej úrovni a úspešnosť pri penaltových rozstreloch",
+            history: "AC Miláno (2015–2021) → Paris Saint-Germain (od 2021).",
+            trophies: "Majster Európy EURO 2020 (hráč turnaja), 3x Ligue 1, Taliansky superpohár.",
+            style: "Silné reflexy, istota pri centrovaných loptách a výborný výkon v penaltových rozstreloch."
+        }
+    ];
+
+    let activePosFilter = "all";
+
+    function applyPlayerFilters(){
+        const q = document.getElementById("searchPlayer").value.toLowerCase().trim();
+        document.querySelectorAll("#playersGrid .player-card2").forEach(card => {
+            const matchesPos = activePosFilter === "all" || card.dataset.pos === activePosFilter;
+            const matchesQuery = !q || card.textContent.toLowerCase().includes(q);
+            card.style.display = matchesPos && matchesQuery ? "" : "none";
+        });
+    }
+
+    function filterPlayers(pos, btn){
+        activePosFilter = pos;
+        document.querySelectorAll("#playerFilters .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        applyPlayerFilters();
+    }
+
+    document.getElementById("searchPlayer").addEventListener("input", applyPlayerFilters);
+
+    function openPlayerModal(index){
+        const p = PLAYERS_DATA[index];
+        if (!p) return;
+
+        const imgEl = document.getElementById("pImg");
+        imgEl.style.display = "block";
+        imgEl.src = p.img;
+        imgEl.alt = p.name;
+
+        document.getElementById("pName").textContent = p.name;
+        document.getElementById("pSub").textContent = p.sub;
+        document.getElementById("pRatingValue").textContent = p.ratingValue;
+        document.getElementById("pStats").textContent = p.stats;
+        document.getElementById("pHistory").textContent = p.history;
+        document.getElementById("pTrophies").textContent = p.trophies;
+        document.getElementById("pStyle").textContent = p.style;
+
+        document.getElementById("playerModal").classList.add("open");
+    }
+
+    function closePlayerModal(){
+        document.getElementById("playerModal").classList.remove("open");
+    }
+</script>
+
+</body>
+</html>

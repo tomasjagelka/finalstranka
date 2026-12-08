@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="sk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FootballWorld | Futbalová databáza</title>
+    <meta name="description" content="Ligy, tímy, hráči, štadióny, tabuľky a štatistiky na jednom mieste.">
+
+    <link rel="stylesheet" href="styles.css">
+    <!-- Pridaný aj Orbitron font, ktorý využívaš v styles.css -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== Domovská stránka ===== */
+        .hero{
+            height:88vh;
+            min-height:560px;
+            background:
+                    linear-gradient(rgba(7,16,28,.55), rgba(7,16,28,.95)),
+                    url("https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1920&q=80");
+            background-size:cover;
+            background-position:center;
+        }
+        .hero h1{font-size:clamp(44px,8vw,92px);letter-spacing:-2px;line-height:1.05;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+        .hero-buttons{display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
+        .btn-outline{background:transparent !important;border:2px solid #00e5ff;color:#fff !important}
+        .btn-outline:hover{background:#00e5ff !important;color:#000 !important}
+
+        .hero-search{
+            display:flex;max-width:560px;margin:0 auto 28px;flex-wrap:nowrap;gap:0;
+            background:rgba(17,24,39,.85);border:1px solid #00e5ff;border-radius:50px;overflow:hidden;
+            backdrop-filter:blur(6px);
+        }
+        .hero-search input{flex:1;background:transparent;border:none;border-radius:0;padding:16px 24px;width:auto}
+        .hero-search input:focus{outline:none;box-shadow:none}
+        .hero-search button{border-radius:0;padding:0 28px;width:auto}
+
+        /* Pás s najbližšími zápasmi */
+        .ticker{
+            display:flex;gap:15px;overflow-x:auto;
+            padding:18px 8%;background:#0d1526;
+            border-bottom:1px solid #1e293b;scrollbar-width:thin;
+        }
+        .ticker-item{
+            flex:0 0 auto;display:flex;align-items:center;gap:14px;
+            padding:10px 20px;border-radius:50px;
+            background:#111827;border:1px solid #1e293b;font-size:14px;white-space:nowrap;
+        }
+        .ticker-item span{color:#00e5ff}
+
+        .stat-box{border:1px solid #1e293b;transition:.3s}
+        .stat-box:hover{border-color:#00e5ff;transform:translateY(-5px)}
+
+        /* Obrázky v kartách líg a klubov */
+        .media-card{
+            overflow:hidden;
+            padding:0;
+            display:flex;
+            flex-direction:column;
+            position:relative;
+        }
+        .media-card > img{
+            width:100%;
+            height:190px;
+            object-fit:cover;
+            display:block;
+            border-bottom:1px solid rgba(0,229,255,.25);
+            transition:transform .4s ease;
+        }
+        .media-card:hover > img{
+            transform:scale(1.06);
+        }
+        .media-card .card-content{
+            padding:22px;
+            position:relative;
+        }
+
+        /* Odznak / logo klubu na karte */
+        .club-crest{
+            position:absolute;
+            top:-28px;
+            right:20px;
+            width:54px;
+            height:54px;
+            background:#0b1324;
+            border:2px solid #00e5ff;
+            border-radius:50%;
+            padding:7px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            box-shadow:0 0 15px rgba(0,229,255,.4);
+        }
+        .club-crest img{
+            width:100%;
+            height:100%;
+            object-fit:contain;
+        }
+
+        /* ===== NOVÉ: Štýly pre karty hráčov (chýbali v styles.css) ===== */
+        .player-card2{
+            padding:0;
+            overflow:hidden;
+            display:flex;
+            flex-direction:column;
+        }
+        .player-photo{
+            position:relative;
+            width:100%;
+            height:280px;
+            background:linear-gradient(135deg, #0f172a, #1e293b);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            overflow:hidden;
+            border-bottom:1px solid rgba(0,229,255,.25);
+        }
+        .player-photo img{
+            position:absolute;
+            inset:0;
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            object-position:top center;
+            z-index:2;
+            transition:transform .4s ease;
+        }
+        .player-card2:hover .player-photo img{
+            transform:scale(1.06);
+        }
+        .player-photo .initials{
+            font-family:'Orbitron',sans-serif;
+            font-size:42px;
+            font-weight:800;
+            color:rgba(0,229,255,.35);
+            z-index:1;
+        }
+        .player-photo .num{
+            position:absolute;
+            top:14px;
+            right:14px;
+            z-index:3;
+            background:rgba(5,8,22,.85);
+            border:1px solid #00e5ff;
+            color:#00e5ff;
+            font-family:'Orbitron',sans-serif;
+            font-weight:700;
+            font-size:15px;
+            padding:5px 12px;
+            border-radius:12px;
+            box-shadow:0 0 12px rgba(0,229,255,.4);
+        }
+        .player-info{
+            padding:22px;
+        }
+        .player-info .pill{
+            display:inline-block;
+            margin-top:8px;
+            padding:5px 14px;
+            border-radius:20px;
+            background:rgba(0,229,255,.15);
+            border:1px solid rgba(0,229,255,.4);
+            color:#00e5ff;
+            font-weight:600;
+            font-size:14px;
+        }
+
+        .two-col{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+        .two-col h3{margin-bottom:15px}
+        .rank{color:#00e5ff;font-weight:700}
+
+        .news-img{height:180px;margin:-30px -30px 20px;border-radius:20px 20px 0 0;background-size:cover;background-position:center}
+        .tag{display:inline-block;margin-bottom:10px;padding:3px 12px;border-radius:20px;background:rgba(0,229,255,.15);color:#00e5ff;font-size:13px}
+
+        .cta-band{
+            margin:0 8%;padding:60px 30px;border-radius:30px;text-align:center;
+            background:linear-gradient(135deg,#0f172a,#1e1b4b);
+            border:1px solid #00e5ff;
+            box-shadow:0 0 30px rgba(0,229,255,.15);
+        }
+        .cta-band h2{margin-bottom:12px}
+        .cta-band p{margin-bottom:25px;color:#dbeafe}
+
+        .footer-link{color:inherit;text-decoration:none}
+        .footer-link:hover{color:#00e5ff}
+
+        .to-top{
+            position:fixed;right:25px;bottom:25px;width:48px;height:48px;padding:0;
+            border-radius:50%;font-size:20px;opacity:0;pointer-events:none;transition:.3s;z-index:900;
+        }
+        .to-top.show{opacity:1;pointer-events:auto}
+
+        @media(max-width:768px){
+            .two-col{grid-template-columns:1fr}
+            .hero{height:auto;padding:80px 0}
+            .hero-search{flex-direction:column;border-radius:20px}
+            .hero-search button{padding:14px}
+            .ticker{padding:15px 5%}
+            .cta-band{margin:0 5%}
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Cyberpunk žiara na pozadí zo styles.css -->
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+<header>
+    <div class="logo">⚽ FootballWorld</div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html" class="active">Domov</a></li>
+            <li><a href="sutaze.html">Ligy</a></li>
+            <li><a href="timy.html">Tímy</a></li>
+            <li><a href="hraci.html">Hráči</a></li>
+            <li><a href="stadiony.html">Štadióny</a></li>
+            <li><a href="galeria.html">Galéria</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+
+        <span class="badge">FUTBALOVÁ DATABÁZA</span>
+
+        <h1>FootballWorld</h1>
+
+        <p>Ligy, tímy, hráči, štadióny, tabuľky a štatistiky na jednom mieste.</p>
+
+        <form class="hero-search" onsubmit="return goSearch(event)">
+            <input type="text" id="heroSearch" placeholder="Hľadaj hráča alebo klub...">
+            <button type="submit">Hľadať</button>
+        </form>
+
+        <div class="hero-buttons">
+            <a href="sutaze.html" class="btn">Preskúmať ligy</a>
+            <a href="hraci.html" class="btn btn-outline">Zobraziť hráčov</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- NAJBLIŽŠIE ZÁPASY -->
+<div class="ticker">
+    <div class="ticker-item"><span>28.11. 18:30</span> <strong>Arsenal vs Liverpool</strong></div>
+    <div class="ticker-item"><span>29.11. 21:00</span> <strong>Barcelona vs Real Madrid</strong></div>
+    <div class="ticker-item"><span>29.11. 18:30</span> <strong>Manchester City vs Chelsea</strong></div>
+    <div class="ticker-item"><span>30.11. 20:00</span> <strong>Bayern vs Dortmund</strong></div>
+    <div class="ticker-item"><span>30.11. 20:45</span> <strong>Inter vs Juventus</strong></div>
+</div>
+
+<!-- ŠTATISTIKY -->
+<section class="stats">
+    <div class="stat-box"><h2 data-count="100">100+</h2><p>Líg</p></div>
+    <div class="stat-box"><h2 data-count="500">500+</h2><p>Tímov</p></div>
+    <div class="stat-box"><h2 data-count="10000">10 000+</h2><p>Hráčov</p></div>
+    <div class="stat-box"><h2 data-count="300">300+</h2><p>Štadiónov</p></div>
+</section>
+
+<!-- NAJPOPULÁRNEJŠIE LIGY -->
+<section class="section">
+    <h2>Najpopulárnejšie ligy</h2>
+
+    <div class="cards">
+
+        <div class="card league-card media-card">
+            <img src="images/premierleague.jpg" alt="Premier League" onerror="this.src='https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=75'">
+            <div class="card-content">
+                <h3>Premier League</h3>
+                <p>Anglicko</p>
+                <p>20 tímov</p>
+            </div>
+        </div>
+
+        <div class="card league-card media-card">
+            <img src="images/laliga.jpg" alt="La Liga" onerror="this.src='https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=800&q=75'">
+            <div class="card-content">
+                <h3>La Liga</h3>
+                <p>Španielsko</p>
+                <p>20 tímov</p>
+            </div>
+        </div>
+
+        <div class="card league-card media-card">
+            <img src="images/bundesliga.jpg" alt="Bundesliga" onerror="this.src='https://images.unsplash.com/photo-1518605368461-1ee7e33f2044?auto=format&fit=crop&w=800&q=75'">
+            <div class="card-content">
+                <h3>Bundesliga</h3>
+                <p>Nemecko</p>
+                <p>18 tímov</p>
+            </div>
+        </div>
+
+        <div class="card league-card media-card">
+            <img src="images/seriea.jpg" alt="Serie A" onerror="this.src='https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?auto=format&fit=crop&w=800&q=75'">
+            <div class="card-content">
+                <h3>Serie A</h3>
+                <p>Taliansko</p>
+                <p>20 tímov</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- TOP HRÁČI -->
+<section class="section">
+    <h2>Hráči v centre pozornosti</h2>
+
+    <div class="cards">
+        <div class="card player-card2">
+            <div class="player-photo">
+                <span class="initials">EH</span>
+                <img src="images/images/EH.png" alt="Erling Haaland" onerror="this.onerror=null; this.src='images/EH.png"><img
+                        src="images/EH.png" height="547" width="365"/>
+                <span class="num">#9</span>
+            </div>
+            <div class="player-info">
+                <h3>Erling Haaland</h3>
+                <p>Manchester City · Útočník</p>
+                <span class="pill">31 gólov</span>
+            </div>
+        </div>
+
+        <div class="card player-card2">
+            <div class="player-photo">
+                <span class="initials">KM</span>
+                <img src="images/kylianmbappe.png" alt="Kylian Mbappé" onerror="this.onerror=null; this.src='kylianmbappe.png'">
+                <span class="num">#10</span>
+            </div>
+            <div class="player-info">
+                <h3>Kylian Mbappé</h3>
+                <p>Real Madrid · Útočník</p>
+                <span class="pill">28 gólov</span>
+            </div>
+        </div>
+
+        <div class="card player-card2">
+            <div class="player-photo">
+                <span class="initials">JB</span>
+                <img src="images/JB.png" alt="Jude Bellingham" onerror="this.onerror=null; this.src='JB.png'"><img
+                        src="images/JB.png" height="584" width="524"/>
+                <span class="num">#5</span>
+            </div>
+            <div class="player-info">
+                <h3>Jude Bellingham</h3>
+                <p>Real Madrid · Stredopoliar</p>
+                <span class="pill">180 mil. €</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TABUĽKA A STRELCI -->
+<section class="section">
+    <h2>Tabuľka a strelci</h2>
+
+    <div class="two-col">
+        <div>
+            <h3>Premier League</h3>
+            <table>
+                <tr><th>#</th><th>Tím</th><th>Body</th></tr>
+                <tr><td class="rank">1</td><td>Arsenal</td><td>82</td></tr>
+                <tr><td class="rank">2</td><td>Manchester City</td><td>80</td></tr>
+                <tr><td class="rank">3</td><td>Liverpool</td><td>78</td></tr>
+                <tr><td class="rank">4</td><td>Chelsea</td><td>72</td></tr>
+            </table>
+        </div>
+
+        <div>
+            <h3>Najlepší strelci</h3>
+            <table>
+                <tr><th>Hráč</th><th>Klub</th><th>Góly</th></tr>
+                <tr><td>Erling Haaland</td><td>Manchester City</td><td>31</td></tr>
+                <tr><td>Kylian Mbappé</td><td>Real Madrid</td><td>28</td></tr>
+                <tr><td>Harry Kane</td><td>Bayern</td><td>24</td></tr>
+                <tr><td>Mohamed Salah</td><td>Liverpool</td><td>20</td></tr>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- KLUBY -->
+<section class="section">
+    <h2>Slávne kluby sveta</h2>
+
+    <div class="cards">
+        <div class="card club-card media-card">
+            <img src="images/kluby/realmadrid.jpg" alt="Real Madrid" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Estadio_Santiago_Bernab%C3%A9u_Madrid.jpg/800px-Estadio_Santiago_Bernab%C3%A9u_Madrid.jpg'">
+            <div class="card-content">
+                <div class="club-crest">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" alt="Real Madrid logo">
+                </div>
+                <h3>Real Madrid</h3>
+                <p>Španielsko</p>
+                <p>Santiago Bernabéu</p>
+            </div>
+        </div>
+
+        <div class="card club-card media-card">
+            <img src="images/kluby/barcelona.jpg" alt="FC Barcelona" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Camp_Nou_aerial_%28cropped%29.jpg/800px-Camp_Nou_aerial_%28cropped%29.jpg'">
+            <div class="card-content">
+                <div class="club-crest">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg" alt="Barcelona logo">
+                </div>
+                <h3>Barcelona</h3>
+                <p>Španielsko</p>
+                <p>Spotify Camp Nou</p>
+            </div>
+        </div>
+
+        <div class="card club-card media-card">
+            <img src="images/kluby/bayern.jpg" alt="Bayern Mníchov" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Allianz_Arena_in_Munich_2015.jpg/800px-Allianz_Arena_in_Munich_2015.jpg'">
+            <div class="card-content">
+                <div class="club-crest">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg" alt="Bayern logo">
+                </div>
+                <h3>Bayern Mníchov</h3>
+                <p>Nemecko</p>
+                <p>Allianz Arena</p>
+            </div>
+        </div>
+
+        <div class="card club-card media-card">
+            <img src="images/kluby/mancity.jpg" alt="Manchester City" onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Etihad_Stadium.jpg/800px-Etihad_Stadium.jpg'">
+            <div class="card-content">
+                <div class="club-crest">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg" alt="Manchester City logo">
+                </div>
+                <h3>Manchester City</h3>
+                <p>Anglicko</p>
+                <p>Etihad Stadium</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NOVINKY -->
+<section class="section">
+    <h2>Futbalové novinky</h2>
+
+    <div class="cards">
+        <div class="card">
+            <div class="news-img" style="background-image:url('https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=800&q=70')"></div>
+            <span class="tag">Európa</span>
+            <h3>Champions League</h3>
+            <p>Pripravujú sa nové zápasy vyraďovacej fázy.</p>
+        </div>
+        <div class="card">
+            <div class="news-img" style="background-image:url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=800&q=70')"></div>
+            <span class="tag">Prestupy</span>
+            <h3>Prestupové obdobie</h3>
+            <p>Očakávajú sa veľké prestupy medzi top klubmi.</p>
+        </div>
+        <div class="card">
+            <div class="news-img" style="background-image:url('https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?auto=format&fit=crop&w=800&q=70')"></div>
+            <span class="tag">Talenty</span>
+            <h3>Mladé talenty</h3>
+            <p>Noví hráči sa presadzujú vo veľkých ligách.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+    <h2>Pozri si fotky zo sveta futbalu</h2>
+    <p>Štadióny, zápasy a atmosféra v našej galérii.</p>
+    <a href="galeria.html" class="btn">Otvoriť galériu</a>
+</div>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+    <h2>Odoberaj futbalové novinky</h2>
+    <p>Získaj novinky o hráčoch, kluboch a súťažiach.</p>
+
+    <form onsubmit="event.preventDefault(); this.innerHTML='<p>Ďakujeme, odber bol zaregistrovaný ✅</p>';">
+        <input type="email" placeholder="Zadaj svoj email" required>
+        <button type="submit">Odoberať</button>
+    </form>
+</section>
+
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h3>FootballWorld</h3>
+            <p>Najväčšia futbalová databáza.</p>
+        </div>
+        <div>
+            <h3>Obsah</h3>
+            <p><a class="footer-link" href="sutaze.html">Ligy</a></p>
+            <p><a class="footer-link" href="timy.html">Tímy</a></p>
+            <p><a class="footer-link" href="hraci.html">Hráči</a></p>
+            <p><a class="footer-link" href="stadiony.html">Štadióny</a></p>
+        </div>
+        <div>
+            <h3>Kontakt</h3>
+            <p>info@footballworld.sk</p>
+            <p>+421 900 000 000</p>
+        </div>
+    </div>
+
+    <hr>
+
+    <p class="copyright">© 2026 FootballWorld - Futbalové informácie na jednom mieste</p>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Hore">↑</button>
+
+<script src="script.js"></script>
+<script>
+    // Vyhľadávanie z úvodu presmeruje na stránku Hráči
+    function goSearch(e){
+        e.preventDefault();
+        const q = document.getElementById("heroSearch").value.trim();
+        location.href = "hraci.html" + (q ? "?q=" + encodeURIComponent(q) : "");
+        return false;
+    }
+
+    // Čísla v štatistikách sa pri načítaní roztočia
+    document.querySelectorAll("[data-count]").forEach(el => {
+        const target = +el.dataset.count;
+        const step = Math.ceil(target / 50);
+        let n = 0;
+        const t = setInterval(() => {
+            n = Math.min(n + step, target);
+            el.textContent = n.toLocaleString("sk-SK") + (n === target ? "+" : "");
+            if (n === target) clearInterval(t);
+        }, 25);
+    });
+
+    // Tlačidlo späť hore
+    const toTop = document.getElementById("toTop");
+    window.addEventListener("scroll", () => toTop.classList.toggle("show", scrollY > 600));
+    toTop.addEventListener("click", () => scrollTo({top: 0, behavior: "smooth"}));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="sk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ligy | FootballWorld</title>
+    <meta name="description" content="Futbalové ligy, Liga majstrov, tabuľky, body, výsledky, strelci a asistenti.">
+
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+<header>
+    <div class="logo">⚽ FootballWorld</div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Domov</a></li>
+            <li><a href="sutaze.html" class="active">Ligy</a></li>
+            <li><a href="timy.html">Tímy</a></li>
+            <li><a href="hraci.html">Hráči</a></li>
+            <li><a href="stadiony.html">Štadióny</a></li>
+            <li><a href="galeria.html">Galéria</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero-small">
+    <div class="hero-content">
+        <span class="badge">SÚŤAŽE &amp; ŠTATISTIKY</span>
+        <h1>Futbalové Ligy</h1>
+        <p>Najväčšie súťaže sveta vrátane Ligy majstrov, tabuľky, body, výsledky, strelci a asistenti.</p>
+    </div>
+</section>
+
+<!-- PREHĽAD LÍG A LIGY MAJSTROV -->
+<section class="section">
+    <h2>Najväčšie súťaže sveta</h2>
+
+    <div class="cards">
+
+        <div class="card media-card league-select-card" onclick="selectLeague('pl', this)">
+            <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=900&q=80" alt="Premier League">
+            <div class="card-content">
+                <h3>🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</h3>
+                <p>Anglicko · Najvyššia súťaž</p>
+                <p>20 tímov</p>
+            </div>
+        </div>
+
+        <div class="card media-card league-select-card" onclick="selectLeague('laliga', this)">
+            <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=80" alt="La Liga">
+            <div class="card-content">
+                <h3>🇪🇸 La Liga</h3>
+                <p>Španielsko · Najvyššia súťaž</p>
+                <p>20 tímov</p>
+            </div>
+        </div>
+
+        <div class="card media-card league-select-card" onclick="selectLeague('bundesliga', this)">
+            <img src="https://images.unsplash.com/photo-1518605368461-1ee7e33f2044?auto=format&fit=crop&w=900&q=80" alt="Bundesliga">
+            <div class="card-content">
+                <h3>🇩🇪 Bundesliga</h3>
+                <p>Nemecko · Najvyššia súťaž</p>
+                <p>18 tímov</p>
+            </div>
+        </div>
+
+        <div class="card media-card league-select-card" onclick="selectLeague('seriea', this)">
+            <img src="https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?auto=format&fit=crop&w=900&q=80" alt="Serie A">
+            <div class="card-content">
+                <h3>🇮🇹 Serie A</h3>
+                <p>Taliansko · Najvyššia súťaž</p>
+                <p>20 tímov</p>
+            </div>
+        </div>
+
+        <div class="card media-card league-select-card" onclick="selectLeague('ligue1', this)">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Parc_des_Princes_-_Paris.jpg/900px-Parc_des_Princes_-_Paris.jpg" alt="Ligue 1" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=80'">
+            <div class="card-content">
+                <h3>🇫🇷 Ligue 1</h3>
+                <p>Francúzsko · Najvyššia súťaž</p>
+                <p>18 tímov</p>
+            </div>
+        </div>
+
+        <div class="card media-card league-select-card" onclick="selectLeague('ucl', this)">
+            <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=900&q=80" alt="Liga majstrov">
+            <div class="card-content">
+                <h3>⭐ Liga majstrov (UCL)</h3>
+                <p>Európa · Klubová súťaž UEFA</p>
+                <p>36 tímov v ligovej fáze</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- INTERAKTÍVNE ŠTATISTIKY PODĽA ZVOLENEJ LIGY -->
+<section class="section" id="leagueStatsSection">
+    <h2 id="activeLeagueTitle">Štatistiky: 🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</h2>
+
+    <div class="team-filters" id="leagueTabs">
+        <button class="filter-btn active" data-league="pl" onclick="selectLeague('pl', this)">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</button>
+        <button class="filter-btn" data-league="laliga" onclick="selectLeague('laliga', this)">🇪🇸 La Liga</button>
+        <button class="filter-btn" data-league="bundesliga" onclick="selectLeague('bundesliga', this)">🇩🇪 Bundesliga</button>
+        <button class="filter-btn" data-league="seriea" onclick="selectLeague('seriea', this)">🇮🇹 Serie A</button>
+        <button class="filter-btn" data-league="ligue1" onclick="selectLeague('ligue1', this)">🇫🇷 Ligue 1</button>
+        <button class="filter-btn" data-league="ucl" onclick="selectLeague('ucl', this)">⭐ Liga majstrov</button>
+    </div>
+
+    <div class="league-grid-2col">
+        <!-- TABUĽKA A BODY -->
+        <div>
+            <h3 class="sub-table-title">Tabuľka a body</h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Tím</th>
+                    <th>Z</th>
+                    <th>Body</th>
+                </tr>
+                </thead>
+                <tbody id="standingsBody"></tbody>
+            </table>
+        </div>
+
+        <!-- VÝSLEDKY -->
+        <div>
+            <h3 class="sub-table-title">Posledné výsledky</h3>
+            <div class="results-list" id="resultsList"></div>
+        </div>
+    </div>
+
+    <div class="league-grid-2col" style="margin-top:40px;">
+        <!-- NAJLEPŠÍ STRELCIA -->
+        <div>
+            <h3 class="sub-table-title">⚽ Najlepší strelci</h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>Hráč</th>
+                    <th>Klub</th>
+                    <th>Góly</th>
+                </tr>
+                </thead>
+                <tbody id="scorersBody"></tbody>
+            </table>
+        </div>
+
+        <!-- NAJLEPŠÍ ASISTENTI -->
+        <div>
+            <h3 class="sub-table-title">🎯 Najlepší asistenti</h3>
+            <table>
+                <thead>
+                <tr>
+                    <th>Hráč</th>
+                    <th>Klub</th>
+                    <th>Asistencie</th>
+                </tr>
+                </thead>
+                <tbody id="assistsBody"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- VYHĽADÁVANIE HRÁČOV -->
+<section class="section">
+    <h2>Vyhľadávanie hráčov</h2>
+
+    <input
+            type="text"
+            id="playerSearch"
+            placeholder="Napíš meno hráča alebo klubu...">
+
+    <div class="cards" id="playersContainer">
+
+        <div class="card player-card2">
+            <div class="player-photo">
+                <span class="initials">EH</span>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Erling_Haaland_2023_%28cropped%29.jpg/600px-Erling_Haaland_2023_%28cropped%29.jpg" alt="Erling Haaland" onerror="this.remove()">
+                <span class="num">#9</span>
+            </div>
+            <div class="player-info">
+                <h3>Erling Haaland</h3>
+                <p>Manchester City · Útočník</p>
+                <span class="pill">Premier League</span>
+            </div>
+        </div>
+
+        <div class="card player-card2">
+            <div class="player-photo">
+                <span class="initials">KM</span>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/2019-07-17_SG_Dynamo_Dresden_vs._Paris_Saint-Germain_by_Sandro_Halank%E2%80%93129_%28cropped%29.jpg/600px-2019-07-17_SG_Dynamo_Dresden_vs._Paris_Saint-Germain_by_Sandro_Halank%E2%80%93129_%28cropped%29.jpg" alt="Kylian Mbappé" onerror="this.remove()">
+                <span class="num">#10</span>
+            </div>
+            <div class="player-info">
+                <h3>Kylian Mbappé</h3>
+                <p>Real Madrid · Útočník</p>
+                <span class="pill">La Liga</span>
+            </div>
+        </div>
+
+        <div class="card player-card2">
+            <div class="player-photo">
+                <span class="initials">JB</span>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Jude_Bellingham_-_240422_190551-2_%28cropped%29.jpg/600px-25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Jude_Bellingham_-_240422_190551-2_%28cropped%29.jpg" alt="Jude Bellingham" onerror="this.remove()">
+                <span class="num">#5</span>
+            </div>
+            <div class="player-info">
+                <h3>Jude Bellingham</h3>
+                <p>Real Madrid · Stredopoliar</p>
+                <span class="pill">La Liga</span>
+            </div>
+        </div>
+
+        <div class="card player-card2">
+            <div class="player-photo">
+                <span class="initials">HK</span>
+                <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=600&q=75" alt="Harry Kane" onerror="this.remove()">
+                <span class="num">#9</span>
+            </div>
+            <div class="player-info">
+                <h3>Harry Kane</h3>
+                <p>Bayern München · Útočník</p>
+                <span class="pill">Bundesliga</span>
+            </div>
+        </div>
+
+        <div class="card player-card2">
+            <div class="player-photo">
+                <span class="initials">MS</span>
+                <img src="https://images.unsplash.com/photo-1552667466-07770ae110d0?auto=format&fit=crop&w=600&q=75" alt="Mohamed Salah" onerror="this.remove()">
+                <span class="num">#11</span>
+            </div>
+            <div class="player-info">
+                <h3>Mohamed Salah</h3>
+                <p>Liverpool · Krídlo</p>
+                <span class="pill">Premier League</span>
+            </div>
+        </div>
+
+        <div class="card player-card2">
+            <div class="player-photo">
+                <span class="initials">VJ</span>
+                <img src="https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?auto=format&fit=crop&w=600&q=75" alt="Vinícius Júnior" onerror="this.remove()">
+                <span class="num">#7</span>
+            </div>
+            <div class="player-info">
+                <h3>Vinícius Júnior</h3>
+                <p>Real Madrid · Krídlo</p>
+                <span class="pill">La Liga</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- NAJBLIŽŠIE ZÁPASY -->
+<section class="section">
+    <h2>Najbližšie zápasy</h2>
+
+    <div class="cards">
+        <div class="card media-card">
+            <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=75" alt="Arsenal vs Liverpool">
+            <div class="card-content">
+                <h3>Arsenal vs Liverpool</h3>
+                <p>Premier League · 20.11.2026</p>
+                <p>18:30</p>
+            </div>
+        </div>
+
+        <div class="card media-card">
+            <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=800&q=75" alt="Barcelona vs Real Madrid">
+            <div class="card-content">
+                <h3>Barcelona vs Real Madrid</h3>
+                <p>La Liga · 22.11.2026</p>
+                <p>21:00</p>
+            </div>
+        </div>
+
+        <div class="card media-card">
+            <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=800&q=75" alt="Bayern vs Dortmund">
+            <div class="card-content">
+                <h3>Bayern vs Dortmund</h3>
+                <p>Bundesliga · 24.11.2026</p>
+                <p>20:00</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+    <h2>Futbalové novinky</h2>
+    <p>Prihlás sa na odber noviniek zo sveta futbalu.</p>
+
+    <form onsubmit="event.preventDefault(); this.innerHTML='<p>Ďakujeme, odber bol zaregistrovaný ✅</p>';">
+        <input type="email" placeholder="Tvoj email" required>
+        <button type="submit">Odoberať</button>
+    </form>
+</section>
+
+<footer>
+    <div class="footer-grid">
+        <div>
+            <h3>FootballWorld</h3>
+            <p>Najväčšia futbalová databáza.</p>
+        </div>
+        <div>
+            <h3>Obsah</h3>
+            <p><a href="sutaze.html">Ligy</a></p>
+            <p><a href="timy.html">Tímy</a></p>
+            <p><a href="hraci.html">Hráči</a></p>
+            <p><a href="stadiony.html">Štadióny</a></p>
+        </div>
+        <div>
+            <h3>Kontakt</h3>
+            <p>info@footballworld.sk</p>
+            <p>+421 900 000 000</p>
+        </div>
+    </div>
+
+    <hr>
+
+    <p class="copyright">© 2026 FootballWorld</p>
+</footer>
+
+<style>
+    .league-select-card{
+        cursor:pointer;
+    }
+    .league-select-card.selected{
+        border-color:#00e5ff;
+        box-shadow:0 0 25px rgba(0,229,255,.55);
+        transform:translateY(-6px);
+    }
+    .league-grid-2col{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:30px;
+    }
+    .sub-table-title{
+        margin-bottom:16px;
+        text-align:left;
+    }
+    .results-list{
+        display:flex;
+        flex-direction:column;
+        gap:14px;
+    }
+    .result-row{
+        background:rgba(255,255,255,.05);
+        border:1px solid rgba(0,229,255,.25);
+        border-radius:14px;
+        padding:16px 20px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:12px;
+    }
+    .result-score{
+        font-family:'Orbitron',sans-serif;
+        font-weight:700;
+        color:#00e5ff;
+        background:rgba(0,229,255,.12);
+        border:1px solid rgba(0,229,255,.4);
+        padding:6px 14px;
+        border-radius:10px;
+        white-space:nowrap;
+    }
+    .result-meta{
+        font-size:13px;
+        color:#94a3b8;
+        margin-top:4px;
+    }
+    @media(max-width:820px){
+        .league-grid-2col{
+            grid-template-columns:1fr;
+        }
+    }
+</style>
+
+<script src="script.js"></script>
+<script>
+    const LEAGUES_DATA = {
+        pl: {
+            label: "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League",
+            standings: [
+                { pos: 1, team: "Arsenal", p: 15, pts: 36 },
+                { pos: 2, team: "Liverpool", p: 15, pts: 35 },
+                { pos: 3, team: "Manchester City", p: 15, pts: 32 },
+                { pos: 4, team: "Chelsea", p: 15, pts: 30 }
+            ],
+            results: [
+                { match: "Liverpool vs Manchester City", score: "2 : 0", meta: "Premier League · 15. kolo" },
+                { match: "Arsenal vs West Ham", score: "5 : 2", meta: "Premier League · 15. kolo" },
+                { match: "Chelsea vs Aston Villa", score: "3 : 0", meta: "Premier League · 15. kolo" },
+                { match: "Tottenham vs Fulham", score: "1 : 1", meta: "Premier League · 15. kolo" }
+            ],
+            scorers: [
+                { player: "Erling Haaland", club: "Manchester City", stat: 13 },
+                { player: "Mohamed Salah", club: "Liverpool", stat: 13 },
+                { player: "Cole Palmer", club: "Chelsea", stat: 11 },
+                { player: "Chris Wood", club: "Nottingham Forest", stat: 10 }
+            ],
+            assists: [
+                { player: "Bukayo Saka", club: "Arsenal", stat: 10 },
+                { player: "Mohamed Salah", club: "Liverpool", stat: 8 },
+                { player: "Cole Palmer", club: "Chelsea", stat: 6 },
+                { player: "Antonee Robinson", club: "Fulham", stat: 6 }
+            ]
+        },
+        laliga: {
+            label: "🇪🇸 La Liga",
+            standings: [
+                { pos: 1, team: "FC Barcelona", p: 16, pts: 38 },
+                { pos: 2, team: "Real Madrid", p: 15, pts: 33 },
+                { pos: 3, team: "Atlético Madrid", p: 15, pts: 32 },
+                { pos: 4, team: "Athletic Club", p: 16, pts: 29 }
+            ],
+            results: [
+                { match: "Real Betis vs FC Barcelona", score: "2 : 2", meta: "La Liga · 16. kolo" },
+                { match: "Girona vs Real Madrid", score: "0 : 3", meta: "La Liga · 16. kolo" },
+                { match: "Atlético Madrid vs Sevilla", score: "4 : 3", meta: "La Liga · 16. kolo" },
+                { match: "Athletic Club vs Villarreal", score: "2 : 0", meta: "La Liga · 16. kolo" }
+            ],
+            scorers: [
+                { player: "Robert Lewandowski", club: "FC Barcelona", stat: 16 },
+                { player: "Kylian Mbappé", club: "Real Madrid", stat: 10 },
+                { player: "Raphinha", club: "FC Barcelona", stat: 10 },
+                { player: "Ante Budimir", club: "Osasuna", stat: 9 }
+            ],
+            assists: [
+                { player: "Lamine Yamal", club: "FC Barcelona", stat: 9 },
+                { player: "Raphinha", club: "FC Barcelona", stat: 6 },
+                { player: "Álex Baena", club: "Villarreal", stat: 5 },
+                { player: "Vinícius Júnior", club: "Real Madrid", stat: 5 }
+            ]
+        },
+        bundesliga: {
+            label: "🇩🇪 Bundesliga",
+            standings: [
+                { pos: 1, team: "Bayern Mníchov", p: 13, pts: 33 },
+                { pos: 2, team: "Eintracht Frankfurt", p: 13, pts: 27 },
+                { pos: 3, team: "Bayer Leverkusen", p: 13, pts: 26 },
+                { pos: 4, team: "RB Lipsko", p: 13, pts: 24 }
+            ],
+            results: [
+                { match: "Bayern Mníchov vs Heidenheim", score: "4 : 2", meta: "Bundesliga · 13. kolo" },
+                { match: "Bayer Leverkusen vs St. Pauli", score: "2 : 1", meta: "Bundesliga · 13. kolo" },
+                { match: "Borussia Dortmund vs Hoffenheim", score: "1 : 1", meta: "Bundesliga · 13. kolo" },
+                { match: "Eintracht Frankfurt vs Augsburg", score: "2 : 2", meta: "Bundesliga · 13. kolo" }
+            ],
+            scorers: [
+                { player: "Harry Kane", club: "Bayern Mníchov", stat: 14 },
+                { player: "Omar Marmoush", club: "Eintracht Frankfurt", stat: 13 },
+                { player: "Jonathan Burkardt", club: "Mainz 05", stat: 10 },
+                { player: "Tim Kleindienst", club: "Borussia M'gladbach", stat: 9 }
+            ],
+            assists: [
+                { player: "Omar Marmoush", club: "Eintracht Frankfurt", stat: 7 },
+                { player: "Michael Olise", club: "Bayern Mníchov", stat: 6 },
+                { player: "Florian Wirtz", club: "Bayer Leverkusen", stat: 6 },
+                { player: "Vincenzo Grifo", club: "SC Freiburg", stat: 5 }
+            ]
+        },
+        seriea: {
+            label: "🇮🇹 Serie A",
+            standings: [
+                { pos: 1, team: "Atalanta Bergamo", p: 15, pts: 34 },
+                { pos: 2, team: "SSC Neapol", p: 15, pts: 32 },
+                { pos: 3, team: "Inter Miláno", p: 14, pts: 31 },
+                { pos: 4, team: "Fiorentina", p: 14, pts: 28 }
+            ],
+            results: [
+                { match: "Atalanta vs AC Miláno", score: "2 : 1", meta: "Serie A · 15. kolo" },
+                { match: "SSC Neapol vs Lazio", score: "0 : 1", meta: "Serie A · 15. kolo" },
+                { match: "Inter Miláno vs Parma", score: "3 : 1", meta: "Serie A · 15. kolo" },
+                { match: "Juventus vs Bologna", score: "2 : 2", meta: "Serie A · 15. kolo" }
+            ],
+            scorers: [
+                { player: "Mateo Retegui", club: "Atalanta Bergamo", stat: 12 },
+                { player: "Marcus Thuram", club: "Inter Miláno", stat: 10 },
+                { player: "Moise Kean", club: "Fiorentina", stat: 9 },
+                { player: "Ademola Lookman", club: "Atalanta Bergamo", stat: 8 }
+            ],
+            assists: [
+                { player: "Nuno Tavares", club: "Lazio", stat: 8 },
+                { player: "Romelu Lukaku", club: "SSC Neapol", stat: 5 },
+                { player: "Christian Pulisic", club: "AC Miláno", stat: 5 },
+                { player: "Ademola Lookman", club: "Atalanta Bergamo", stat: 5 }
+            ]
+        },
+        ligue1: {
+            label: "🇫🇷 Ligue 1",
+            standings: [
+                { pos: 1, team: "Paris Saint-Germain", p: 14, pts: 34 },
+                { pos: 2, team: "Olympique Marseille", p: 14, pts: 26 },
+                { pos: 3, team: "AS Monaco", p: 14, pts: 26 },
+                { pos: 4, team: "LOSC Lille", p: 14, pts: 26 }
+            ],
+            results: [
+                { match: "PSG vs Auxerre", score: "0 : 0", meta: "Ligue 1 · 14. kolo" },
+                { match: "Saint-Étienne vs Marseille", score: "0 : 2", meta: "Ligue 1 · 14. kolo" },
+                { match: "Monaco vs Toulouse", score: "2 : 0", meta: "Ligue 1 · 14. kolo" },
+                { match: "Lille vs Brest", score: "3 : 1", meta: "Ligue 1 · 14. kolo" }
+            ],
+            scorers: [
+                { player: "Bradley Barcola", club: "Paris Saint-Germain", stat: 10 },
+                { player: "Mason Greenwood", club: "Olympique Marseille", stat: 9 },
+                { player: "Jonathan David", club: "LOSC Lille", stat: 9 },
+                { player: "Evann Guessand", club: "OGC Nice", stat: 6 }
+            ],
+            assists: [
+                { player: "João Neves", club: "Paris Saint-Germain", stat: 6 },
+                { player: "Rayan Cherki", club: "Olympique Lyon", stat: 5 },
+                { player: "Ludovic Blas", club: "Stade Rennais", stat: 5 },
+                { player: "Bradley Barcola", club: "Paris Saint-Germain", stat: 4 }
+            ]
+        },
+        ucl: {
+            label: "⭐ Liga majstrov (UCL)",
+            standings: [
+                { pos: 1, team: "Liverpool", p: 5, pts: 15 },
+                { pos: 2, team: "Inter Miláno", p: 5, pts: 13 },
+                { pos: 3, team: "FC Barcelona", p: 5, pts: 12 },
+                { pos: 4, team: "Borussia Dortmund", p: 5, pts: 12 }
+            ],
+            results: [
+                { match: "Liverpool vs Real Madrid", score: "2 : 0", meta: "Liga majstrov · Ligová fáza" },
+                { match: "FC Barcelona vs Brest", score: "3 : 0", meta: "Liga majstrov · Ligová fáza" },
+                { match: "Manchester City vs Feyenoord", score: "3 : 3", meta: "Liga majstrov · Ligová fáza" },
+                { match: "Bayern Mníchov vs PSG", score: "1 : 0", meta: "Liga majstrov · Ligová fáza" }
+            ],
+            scorers: [
+                { player: "Robert Lewandowski", club: "FC Barcelona", stat: 7 },
+                { player: "Viktor Gyökeres", club: "Sporting CP", stat: 5 },
+                { player: "Harry Kane", club: "Bayern Mníchov", stat: 5 },
+                { player: "Florian Wirtz", club: "Bayer Leverkusen", stat: 5 }
+            ],
+            assists: [
+                { player: "Jeremie Frimpong", club: "Bayer Leverkusen", stat: 4 },
+                { player: "Raphinha", club: "FC Barcelona", stat: 4 },
+                { player: "Maximilian Mittelstädt", club: "VfB Stuttgart", stat: 3 },
+                { player: "Morgan Rogers", club: "Aston Villa", stat: 3 }
+            ]
+        }
+    };
+
+    function selectLeague(key, sourceEl){
+        const data = LEAGUES_DATA[key];
+        if (!data) return;
+
+        document.getElementById("activeLeagueTitle").textContent = "Štatistiky: " + data.label;
+
+        // Zvýraznenie aktívneho tlačidla v prepínači
+        document.querySelectorAll("#leagueTabs .filter-btn").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.league === key);
+        });
+
+        // Zvýraznenie vybranej karty ligy
+        const leagueCards = document.querySelectorAll(".league-select-card");
+        leagueCards.forEach(card => card.classList.remove("selected"));
+        const keys = Object.keys(LEAGUES_DATA);
+        const idx = keys.indexOf(key);
+        if (idx >= 0 && leagueCards[idx]) {
+            leagueCards[idx].classList.add("selected");
+        }
+
+        // Tabuľka
+        document.getElementById("standingsBody").innerHTML = data.standings.map(row =>
+            `<tr><td><strong>${row.pos}</strong></td><td>${row.team}</td><td>${row.p}</td><td><strong>${row.pts}</strong></td></tr>`
+        ).join("");
+
+        // Výsledky
+        document.getElementById("resultsList").innerHTML = data.results.map(r =>
+            `<div class="result-row">
+                <div>
+                    <div><strong>${r.match}</strong></div>
+                    <div class="result-meta">${r.meta}</div>
+                </div>
+                <div class="result-score">${r.score}</div>
+            </div>`
+        ).join("");
+
+        // Strelci
+        document.getElementById("scorersBody").innerHTML = data.scorers.map(s =>
+            `<tr><td>${s.player}</td><td>${s.club}</td><td><strong>${s.stat}</strong></td></tr>`
+        ).join("");
+
+        // Asistenti
+        document.getElementById("assistsBody").innerHTML = data.assists.map(a =>
+            `<tr><td>${a.player}</td><td>${a.club}</td><td><strong>${a.stat}</strong></td></tr>`
+        ).join("");
+
+        // Ak používateľ klikol na kartu ligy hore, plynulo zíde na štatistiky
+        if (sourceEl && sourceEl.classList.contains("league-select-card")) {
+            document.getElementById("leagueStatsSection").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    }
+
+    // Živé vyhľadávanie hráčov
+    document.getElementById("playerSearch").addEventListener("input", function(){
+        const q = this.value.toLowerCase().trim();
+        document.querySelectorAll("#playersContainer .player-card2").forEach(card => {
+            card.style.display = card.textContent.toLowerCase().includes(q) ? "" : "none";
+        });
+    });
+
+    // Predvolene načíta Premier League
+    selectLeague("pl");
+</script>
+
+</body>
+</html>

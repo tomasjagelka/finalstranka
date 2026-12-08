@@ -1,0 +1,847 @@
+/* ===== Základ a reset ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    color:#ffffff;
+    overflow-x:hidden;
+    background:
+            radial-gradient(circle at top left,#00e5ff22,transparent 25%),
+            radial-gradient(circle at bottom right,#9d00ff22,transparent 25%),
+            #050816;
+}
+
+/* ===== Cyberpunk žiara na pozadí ===== */
+.glow{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(120px);
+    z-index:-2;
+    pointer-events:none;
+}
+
+.glow1{
+    width:400px;
+    height:400px;
+    background:#00e5ff;
+    top:-100px;
+    left:-100px;
+}
+
+.glow2{
+    width:500px;
+    height:500px;
+    background:#9d00ff;
+    right:-150px;
+    bottom:-150px;
+}
+
+/* Jemný scan efekt */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+            linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(0,229,255,.03),
+                    transparent
+            );
+    pointer-events:none;
+    animation:scanline 8s linear infinite;
+    z-index:-1;
+}
+
+@keyframes scanline{
+    0%{transform:translateX(-100%)}
+    100%{transform:translateX(100%)}
+}
+
+/* ===== Hlavička a navigácia ===== */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    background:#0d1526;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    border-bottom:1px solid #1e293b;
+}
+
+.logo{
+    font-family:'Orbitron',sans-serif;
+    font-size:28px;
+    font-weight:800;
+    color:#00e5ff;
+    text-shadow:
+            0 0 10px #00e5ff,
+            0 0 20px #00e5ff;
+}
+
+nav ul{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+nav a{
+    text-decoration:none;
+    color:#ffffff;
+    font-weight:500;
+    transition:.3s;
+}
+
+nav a:hover,
+nav a.active{
+    color:#00e5ff;
+    text-shadow:0 0 10px rgba(0,229,255,.6);
+}
+
+/* ===== Typografia a prvky ===== */
+h1,h2,h3{
+    font-family:'Orbitron',sans-serif;
+    text-shadow:0 0 8px rgba(0,229,255,.45);
+}
+
+.badge{
+    display:inline-block;
+    padding:6px 16px;
+    margin-bottom:16px;
+    border-radius:50px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:#00e5ff;
+    background:rgba(0,229,255,.12);
+    border:1px solid rgba(0,229,255,.45);
+}
+
+/* ===== Hero sekcie ===== */
+.hero{
+    min-height:75vh;
+    background:
+            linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.75)),
+            url("images/stadium.jpg");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero-content{
+    max-width:800px;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:80px;
+    margin-bottom:20px;
+    animation:glowText 2s infinite alternate;
+}
+
+.hero p{
+    font-size:20px;
+    margin-bottom:30px;
+    color:#e2e8f0;
+}
+
+@keyframes glowText{
+    from{text-shadow:0 0 10px #00e5ff}
+    to{text-shadow:0 0 20px #00e5ff,0 0 40px #00e5ff,0 0 70px #00e5ff}
+}
+
+.hero-small{
+    height:35vh;
+    background:
+            linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.75)),
+            url("images/stadium.jpg");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.page-title{
+    text-align:center;
+    font-size:48px;
+    margin-bottom:50px;
+    color:#ffffff;
+    text-shadow:0 0 20px #00e5ff;
+}
+
+/* ===== Tlačidlá ===== */
+.btn,
+button{
+    display:inline-block;
+    padding:15px 32px;
+    background:#00e5ff;
+    color:#050816;
+    font-weight:700;
+    text-decoration:none;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover,
+button:hover{
+    background:#38ecff;
+    box-shadow:
+            0 0 20px #00e5ff,
+            0 0 45px rgba(0,229,255,.65);
+}
+
+.btn-outline{
+    background:transparent;
+    color:#ffffff;
+    border:2px solid #00e5ff;
+}
+
+.btn-outline:hover{
+    background:#00e5ff;
+    color:#050816;
+}
+
+/* ===== Sekcie, mriežka a karty ===== */
+.section{
+    padding:80px 8%;
+}
+
+.section h1,
+.section h2{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(12px);
+    padding:30px;
+    border-radius:20px;
+    border:1px solid rgba(0,229,255,.25);
+    position:relative;
+    overflow:hidden;
+    transition:.35s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:#00e5ff;
+    box-shadow:
+            0 0 20px rgba(0,229,255,.45),
+            0 0 40px rgba(0,229,255,.2);
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:3px;
+    background:linear-gradient(90deg,transparent,#00e5ff,transparent);
+    transition:.8s;
+}
+
+.card:hover::before{
+    left:100%;
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.card p{
+    margin-bottom:8px;
+    color:#d1d5db;
+}
+
+/* Karty s obrázkom a znakom klubu */
+.media-card{
+    padding:0;
+    display:flex;
+    flex-direction:column;
+}
+
+.media-card > img{
+    width:100%;
+    height:190px;
+    object-fit:cover;
+    display:block;
+    border-bottom:1px solid rgba(0,229,255,.25);
+    transition:transform .4s ease;
+}
+
+.media-card:hover > img{
+    transform:scale(1.06);
+}
+
+.media-card .card-content{
+    padding:22px;
+    position:relative;
+}
+
+.club-crest{
+    position:absolute;
+    top:-28px;
+    right:20px;
+    width:54px;
+    height:54px;
+    background:#0b1324;
+    border:2px solid #00e5ff;
+    border-radius:50%;
+    padding:7px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 0 15px rgba(0,229,255,.4);
+}
+
+.club-crest img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+/* Karty hráčov */
+.player-card2{
+    padding:0;
+    display:flex;
+    flex-direction:column;
+}
+
+.player-photo{
+    position:relative;
+    width:100%;
+    height:280px;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    border-bottom:1px solid rgba(0,229,255,.25);
+}
+
+.player-photo img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:top center;
+    z-index:2;
+    transition:transform .4s ease;
+}
+
+.player-card2:hover .player-photo img{
+    transform:scale(1.06);
+}
+
+.player-photo .initials{
+    font-family:'Orbitron',sans-serif;
+    font-size:42px;
+    font-weight:800;
+    color:rgba(0,229,255,.35);
+    z-index:1;
+}
+
+.player-photo .num{
+    position:absolute;
+    top:14px;
+    right:14px;
+    z-index:3;
+    background:rgba(5,8,22,.85);
+    border:1px solid #00e5ff;
+    color:#00e5ff;
+    font-family:'Orbitron',sans-serif;
+    font-weight:700;
+    font-size:15px;
+    padding:5px 12px;
+    border-radius:12px;
+    box-shadow:0 0 12px rgba(0,229,255,.4);
+}
+
+.player-info{
+    padding:22px;
+}
+
+.player-info .pill{
+    display:inline-block;
+    margin-top:8px;
+    padding:5px 14px;
+    border-radius:20px;
+    background:rgba(0,229,255,.15);
+    border:1px solid rgba(0,229,255,.4);
+    color:#00e5ff;
+    font-weight:600;
+    font-size:14px;
+}
+
+/* Karty tímov (podstránka Tímy) */
+.team-card{
+    background:#07111f;
+    border:1px solid #0ea5e9;
+    border-radius:25px;
+    overflow:hidden;
+    transition:.4s;
+    box-shadow:0 0 20px rgba(0,229,255,.12);
+}
+
+.team-card:hover{
+    transform:translateY(-10px);
+    border-color:#00e5ff;
+    box-shadow:
+            0 0 25px #00e5ff,
+            0 0 50px rgba(0,229,255,.4);
+}
+
+.team-card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    display:block;
+    transition:.4s;
+}
+
+.team-card:hover img{
+    transform:scale(1.06);
+}
+
+.team-info{
+    padding:25px;
+}
+
+.team-info h3{
+    color:#ffffff;
+    font-size:26px;
+    margin-bottom:10px;
+}
+
+.team-info p{
+    color:#cbd5e1;
+    margin-bottom:18px;
+}
+
+.team-stats{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-bottom:20px;
+    color:#94a3b8;
+}
+
+.team-btn{
+    display:inline-block;
+    padding:12px 24px;
+    border-radius:30px;
+    text-decoration:none;
+    background:linear-gradient(135deg,#00e5ff,#7c3aed);
+    color:#ffffff;
+    font-weight:600;
+    transition:.3s;
+}
+
+.team-btn:hover{
+    transform:scale(1.05);
+}
+
+/* ===== Štatistiky ===== */
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    padding:70px 8%;
+}
+
+.stat-box{
+    background:rgba(17,24,39,.85);
+    padding:30px;
+    border-radius:20px;
+    border:1px solid #1e293b;
+    text-align:center;
+    transition:.3s;
+}
+
+.stat-box:hover{
+    border-color:#00e5ff;
+    transform:translateY(-5px);
+}
+
+.stat-box h2{
+    font-size:40px;
+    color:#00e5ff;
+}
+
+/* ===== Tabuľky ===== */
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(10px);
+    border-radius:14px;
+    overflow:hidden;
+}
+
+th{
+    background:#00e5ff;
+    color:#050816;
+    padding:15px;
+    font-weight:700;
+}
+
+td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #1e293b;
+}
+
+tr:hover{
+    background:rgba(0,229,255,.08);
+}
+
+/* ===== Galéria ===== */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:20px;
+    transition:.3s;
+}
+
+.gallery img:hover{
+    box-shadow:0 0 20px #00e5ff;
+    transform:scale(1.04);
+}
+
+/* ===== Formuláre a vyhľadávanie ===== */
+#playerSearch{
+    width:100%;
+    max-width:700px;
+    display:block;
+    margin:0 auto 30px;
+    padding:15px;
+    border-radius:10px;
+    border:1px solid #00e5ff;
+    background:rgba(255,255,255,.05);
+    color:#ffffff;
+}
+
+.newsletter{
+    text-align:center;
+    padding:80px 8%;
+}
+
+.newsletter p{
+    margin:20px 0;
+}
+
+form{
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+input,
+textarea{
+    padding:15px;
+    border-radius:10px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(0,229,255,.3);
+    color:#ffffff;
+    font-family:'Poppins',sans-serif;
+}
+
+input:focus,
+textarea:focus{
+    outline:none;
+    border-color:#00e5ff;
+    box-shadow:0 0 10px rgba(0,229,255,.6);
+}
+
+/* ===== Tlačidlo späť hore ===== */
+.to-top{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    width:48px;
+    height:48px;
+    padding:0;
+    border-radius:50%;
+    font-size:20px;
+    opacity:0;
+    pointer-events:none;
+    transition:.3s;
+    z-index:900;
+}
+
+.to-top.show{
+    opacity:1;
+    pointer-events:auto;
+}
+
+/* ===== Pätička a scrollbar ===== */
+footer{
+    border-top:1px solid rgba(0,229,255,.15);
+    background:rgba(0,0,0,.35);
+    backdrop-filter:blur(10px);
+    padding:50px 8%;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.copyright{
+    text-align:center;
+    margin-top:25px;
+    color:#94a3b8;
+}
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#00e5ff;
+    border-radius:20px;
+}
+
+/* ===== Responzivita ===== */
+@media(max-width:768px){
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero h1{
+        font-size:42px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    .section{
+        padding:60px 5%;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    table{
+        display:block;
+        overflow-x:auto;
+    }
+
+    input,
+    textarea,
+    button{
+        width:100%;
+    }
+}
+
+@media(max-width:480px){
+    .logo{
+        font-size:24px;
+    }
+
+    .hero h1{
+        font-size:34px;
+    }
+
+    .hero-small{
+        height:28vh;
+    }
+}/* ===== Filter tlačidlá na stránke tímov ===== */
+.team-filters{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-bottom:40px;
+}
+
+.filter-btn{
+    padding:10px 20px;
+    border-radius:30px;
+    background:rgba(15,23,42,.85);
+    color:#e2e8f0;
+    border:1px solid rgba(0,229,255,.35);
+    font-family:'Poppins',sans-serif;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active{
+    background:#00e5ff;
+    color:#050816;
+    border-color:#00e5ff;
+    box-shadow:0 0 18px rgba(0,229,255,.65);
+}
+
+/* ===== Klubový znak (ikonka) v karte ===== */
+.team-card .team-info{
+    position:relative;
+}
+
+.club-crest{
+    position:absolute;
+    top:-30px;
+    right:22px;
+    width:58px;
+    height:58px;
+    background:#07111f;
+    border:2px solid #00e5ff;
+    border-radius:50%;
+    padding:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 0 18px rgba(0,229,255,.45);
+    z-index:3;
+}
+
+.club-crest img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    transform:none !important;
+}
+
+.team-card .country{
+    color:#00e5ff;
+    font-size:14px;
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+.team-card .team-desc{
+    color:#cbd5e1;
+    line-height:1.55;
+    margin-bottom:18px;
+}
+
+/* ===== Modálne okno pre detail tímu ===== */
+.team-modal{
+    position:fixed;
+    inset:0;
+    background:rgba(5,8,22,.85);
+    backdrop-filter:blur(8px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:2000;
+}
+
+.team-modal.open{
+    display:flex;
+}
+
+.team-modal-box{
+    background:#091326;
+    border:1px solid #00e5ff;
+    box-shadow:0 0 35px rgba(0,229,255,.35);
+    border-radius:24px;
+    max-width:560px;
+    width:100%;
+    padding:32px;
+    position:relative;
+}
+
+.team-modal-header{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:20px;
+}
+
+.team-modal-crest{
+    width:64px;
+    height:64px;
+    object-fit:contain;
+    background:#050b18;
+    padding:8px;
+    border-radius:16px;
+    border:1px solid #00e5ff;
+}
+
+.team-modal-title{
+    margin:0;
+    text-align:left;
+}
+
+.team-modal-country{
+    color:#00e5ff;
+    margin:4px 0 0;
+}
+
+.modal-close{
+    position:absolute;
+    top:18px;
+    right:18px;
+    width:38px;
+    height:38px;
+    padding:0;
+    border-radius:50%;
+    font-size:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.modal-grid p{
+    padding:10px 0;
+    border-bottom:1px solid rgba(255,255,255,.08);
+    color:#cbd5e1;
+    line-height:1.5;
+}
+
+.modal-grid p:last-child{
+    border-bottom:none;
+}
+
+.modal-grid strong{
+    color:#00e5ff;
+}
